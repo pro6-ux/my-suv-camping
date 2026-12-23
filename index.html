@@ -1,0 +1,3868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>댕차박 (DaengChabak) | 1인 셀토스 SUV 차박 & 반려견 동반 여행 플래너</title>
+  <style>
+    /* ============================================================
+       1. 디자인 토큰 (색상, 둥근 모서리, 그림자 정의)
+       포레스트 그린(#2D4F3E), 웜 베이지(#F6F3EC), 테라코타(#C86D44)
+    ============================================================ */
+    :root {
+      --green: #2D4F3E;
+      --green-dark: #1F382B;
+      --green-soft: #E6EFEA;
+      --green-mid: #4B745E;
+
+      --bg: #F6F3EC;
+      --bg-deep: #ECE6DA;
+      --card: #FFFDF9;
+      --border: #E3DBCD;
+
+      --accent: #C86D44;
+      --accent-dark: #A95732;
+      --accent-soft: #FAEAE2;
+
+      --amber: #D99B38;
+      --amber-soft: #FCF3DF;
+      --blue: #467289;
+      --blue-soft: #E7F0F4;
+      --danger: #B94A48;
+      --danger-soft: #FBEAEA;
+
+      --text: #272E2A;
+      --text-muted: #656E68;
+      --text-light: #8A928C;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(45, 79, 62, 0.06);
+      --shadow-md: 0 8px 24px rgba(45, 79, 62, 0.10);
+      --shadow-lg: 0 14px 36px rgba(31, 56, 43, 0.16);
+    }
+
+    /* 기본 초기화 */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(45, 79, 62, 0.06), transparent 34%),
+        radial-gradient(circle at 90% 4%, rgba(200, 109, 68, 0.08), transparent 32%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    /* 전체 레이아웃 컨테이너 */
+    .app-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    /* ============================================================
+       2. 상단 헤더 & 셀토스 SUV 가이드 & 현황 요약
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #244032 60%, #375E49 100%);
+      color: #FBF9F4;
+      border-radius: 26px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 감성 배경 원형 장식 */
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(200, 109, 68, 0.16);
+      right: -70px;
+      top: -70px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.14);
+      border: 1px solid rgba(255, 253, 249, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-en {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.82;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .brand p {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      color: rgba(251, 249, 244, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.14);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .save-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8BE0A4;
+    }
+
+    .btn-hero {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 253, 249, 0.14);
+      color: #FBF9F4;
+      border: 1px solid rgba(255, 253, 249, 0.25);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-hero:hover {
+      background: rgba(255, 253, 249, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* 상단 4칸 현황 요약 */
+    .summary-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-card {
+      background: rgba(255, 253, 249, 0.12);
+      border: 1px solid rgba(255, 253, 249, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      color: rgba(251, 249, 244, 0.8);
+    }
+
+    .summary-value {
+      margin-top: 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-sub {
+      margin-top: 2px;
+      font-size: 0.74rem;
+      color: rgba(251, 249, 244, 0.76);
+    }
+
+    /* 셀토스 SUV 기준 평탄화 가이드 카드 */
+    .seltos-banner {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .seltos-header {
+      width: 100%;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: linear-gradient(90deg, #FFFDF9 0%, #FBF5EE 100%);
+    }
+
+    .seltos-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seltos-badge {
+      background: var(--accent);
+      color: #FFFDF9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .seltos-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .seltos-toggle-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .seltos-body {
+      padding: 0 18px 18px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .seltos-body.collapsed {
+      display: none;
+    }
+
+    .seltos-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .spec-box {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-box .k {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-box .v {
+      margin-top: 2px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .seltos-tips {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .seltos-tips li {
+      margin-bottom: 4px;
+    }
+
+    .seltos-diagram {
+      margin-top: 14px;
+      background: var(--green-soft);
+      border: 1px solid #C8DDD1;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .seltos-diagram-cap {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       3. 탭 네비게이션
+    ============================================================ */
+    .tabs-bar {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--green-mid);
+      color: var(--green);
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px rgba(45, 79, 62, 0.24);
+    }
+
+    .tab-panel {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       4. 공통 카드 / 버튼 / 폼 / 배지
+    ============================================================ */
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-card + .panel-card {
+      margin-top: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .notice-box {
+      background: var(--amber-soft);
+      border: 1px solid #EBD39D;
+      color: #6B4D12;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-soft {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .btn-soft:hover {
+      background: #D5E5DC;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+      border-color: var(--green-mid);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover {
+      background: #F4D5D5;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(45, 79, 62, 0.12);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--green-mid);
+      color: var(--green);
+    }
+
+    .chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFDF9;
+    }
+
+    .chip.cond.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+
+    /* ============================================================
+       5. 탭 1: 추천 코스 탐색
+    ============================================================ */
+    .filter-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      min-width: 48px;
+      padding-top: 6px;
+    }
+
+    .spot-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .spot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .spot-banner {
+      padding: 16px 16px 14px;
+      color: #FFFDF9;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spot-banner.theme-sea {
+      background: linear-gradient(135deg, #2D5A6B 0%, #3E7B8C 100%);
+    }
+
+    .spot-banner.theme-valley {
+      background: linear-gradient(135deg, #2D4F3E 0%, #4A7A61 100%);
+    }
+
+    .spot-banner.theme-view {
+      background: linear-gradient(135deg, #7A543E 0%, #B86F48 100%);
+    }
+
+    .spot-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .banner-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFDF9;
+    }
+
+    .banner-pill.diff-easy {
+      background: #D9F2E1;
+      color: #1F5132;
+    }
+
+    .banner-pill.diff-mid {
+      background: #FCECC9;
+      color: #6B4A0D;
+    }
+
+    .banner-pill.diff-hard {
+      background: #F9D9D9;
+      color: #7D2626;
+    }
+
+    .spot-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .spot-area {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .spot-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .spot-summary {
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .tag.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .spot-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 11px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px solid #EAE2D6;
+      font-size: 0.79rem;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .info-k {
+      font-weight: 800;
+      color: var(--green-dark);
+      white-space: nowrap;
+      min-width: 72px;
+    }
+
+    .info-v {
+      color: var(--text-muted);
+    }
+
+    .info-v strong {
+      color: var(--text);
+    }
+
+    /* 별점 영역 */
+    .rating-box {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: #FFFBF2;
+      border: 1px solid #EEDEB9;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rating-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6E5219;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .star-btn {
+      font-size: 1.28rem;
+      line-height: 1;
+      padding: 1px 2px;
+      color: #DDD2BC;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.18);
+    }
+
+    .star-btn.filled {
+      color: #E39B25;
+    }
+
+    .spot-note-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #E6D9BD;
+      background: #FFFFFF;
+      font-size: 0.79rem;
+      outline: none;
+    }
+
+    .spot-note-input:focus {
+      border-color: var(--amber);
+    }
+
+    .spot-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* ============================================================
+       6. 탭 2: 타임라인 일정표
+    ============================================================ */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .day-chip {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .day-chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFDF9;
+    }
+
+    .timeline-form-grid {
+      display: grid;
+      gap: 11px;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 22px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: #D8CFC0;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--card);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tl-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tl-time {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--green-dark);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .tl-cat {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-move { background: #E7F0F4; color: #2D5A6B; }
+    .cat-setup { background: #FAEAE2; color: #9E4A24; }
+    .cat-walk { background: #E6EFEA; color: #234935; }
+    .cat-meal { background: #FCF3DF; color: #7C5810; }
+    .cat-rest { background: #EFEAF6; color: #543D7A; }
+    .cat-pack { background: #EAEAEA; color: #4A4A4A; }
+
+    .tl-place {
+      margin-top: 7px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tl-memo {
+      margin-top: 3px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .tl-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .icon-btn.del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       7. 탭 3: 여행 캘린더 & 날짜별 메모
+    ============================================================ */
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-month-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .cal-weekday.sun { color: var(--danger); }
+    .cal-weekday.sat { color: var(--blue); }
+
+    .cal-cell {
+      min-height: 78px;
+      background: var(--bg);
+      border: 1px solid #EAE2D6;
+      border-radius: 12px;
+      padding: 6px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .cal-cell:hover {
+      border-color: var(--green-mid);
+      background: #FFFDF9;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border-color: var(--amber);
+      background: #FFF9EB;
+    }
+
+    .cal-cell.selected {
+      border: 2px solid var(--green);
+      background: var(--green-soft);
+    }
+
+    .cal-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-cell.sun .cal-num { color: var(--danger); }
+    .cal-cell.sat .cal-num { color: var(--blue); }
+
+    .cal-today-tag {
+      font-size: 0.62rem;
+      background: var(--amber);
+      color: #FFF;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .cal-dot.course { background: var(--accent); }
+    .cal-dot.memo { background: var(--green); }
+    .cal-dot.cost { background: var(--amber); }
+
+    .cal-preview {
+      font-size: 0.68rem;
+      color: var(--green-dark);
+      line-height: 1.25;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+
+    .cal-legend {
+      margin-top: 12px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cal-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .saved-memo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .saved-memo-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .saved-memo-item:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    /* ============================================================
+       8. 탭 4: 특화 준비물 체크리스트
+    ============================================================ */
+    .progress-wrap {
+      margin-bottom: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--green-dark);
+      font-size: 0.94rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2DACB;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green) 0%, var(--accent) 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .add-check-row {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .check-cat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+    }
+
+    .check-cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .check-cat-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .check-cat-stat {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mini-track {
+      height: 6px;
+      background: #E2DACB;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.22s ease;
+    }
+
+    .check-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card);
+      border: 1px solid #EAE2D6;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      flex: 1;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .check-item.done label {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    /* ============================================================
+       9. 탭 5: 예산 계산기 & 여행비 메모 & 미니 계산기
+    ============================================================ */
+    .budget-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .budget-total-box {
+      background: linear-gradient(135deg, var(--green) 0%, #37614C 100%);
+      color: #FFFDF9;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .budget-total-amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .budget-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .budget-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bar-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--bg-deep);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .budget-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .fuel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fuel-result {
+      background: var(--green-soft);
+      border: 1px solid #C5DACD;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    /* 미니 사칙연산 계산기 */
+    .mini-calc {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .calc-display {
+      background: #1F3329;
+      color: #FBF9F4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: right;
+      margin-bottom: 10px;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .calc-expr {
+      font-size: 0.8rem;
+      color: rgba(251, 249, 244, 0.72);
+      min-height: 18px;
+      word-break: break-all;
+    }
+
+    .calc-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      word-break: break-all;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .calc-key {
+      padding: 11px 6px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .calc-key:hover {
+      background: var(--green-soft);
+    }
+
+    .calc-key:active {
+      transform: scale(0.96);
+    }
+
+    .calc-key.op {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: #EBC9B8;
+    }
+
+    .calc-key.eq {
+      background: var(--green);
+      color: #FFFDF9;
+      border-color: var(--green);
+    }
+
+    .calc-key.clear {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #EACACA;
+    }
+
+    .calc-key.span2 {
+      grid-column: span 2;
+    }
+
+    /* 여행비 상세 메모장 */
+    .expense-form {
+      display: grid;
+      grid-template-columns: 130px 150px 1fr 140px auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .expense-table-wrap {
+      overflow-x: auto;
+    }
+
+    .expense-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .expense-table th, .expense-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .expense-table th {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg);
+    }
+
+    .expense-table td.num {
+      text-align: right;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       10. 모달 & 토스트 알림 & 푸터
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 31, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .modal-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green-dark);
+      color: #FFFDF9;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .app-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ============================================================
+       11. 반응형 미디어 쿼리 (태블릿 / 모바일)
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .spot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .budget-top-grid,
+      .calendar-layout,
+      .timeline-layout,
+      .seltos-body {
+        grid-template-columns: 1fr;
+      }
+      .expense-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-wrap {
+        padding: 12px 12px 64px;
+      }
+      .hero {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .spot-grid,
+      .checklist-grid,
+      .budget-tools-grid,
+      .seltos-specs {
+        grid-template-columns: 1fr;
+      }
+      .filter-controls,
+      .add-check-row,
+      .budget-row,
+      .expense-form,
+      .fuel-grid {
+        grid-template-columns: 1fr;
+      }
+      .cal-cell {
+        min-height: 60px;
+        padding: 4px;
+      }
+      .cal-preview {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- ==========================================================
+         상단 히어로 헤더 & 실시간 요약
+    =========================================================== -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <!-- 깔끔한 인라인 SVG 로고 (산 + 차박 + 강아지 발바닥 감성) -->
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M4 25L12.5 11L19.5 21L24 15L32 25H4Z" fill="#FFFDF9" fill-opacity="0.92"/>
+              <circle cx="26.5" cy="9" r="3" fill="#E89D72"/>
+              <rect x="6" y="25" width="24" height="5" rx="2.5" fill="#C86D44"/>
+              <circle cx="13" cy="18" r="1.2" fill="#2D4F3E"/>
+              <circle cx="11" cy="20" r="1" fill="#2D4F3E"/>
+              <circle cx="15" cy="20" r="1" fill="#2D4F3E"/>
+              <ellipse cx="13" cy="22" rx="2.1" ry="1.6" fill="#2D4F3E"/>
+            </svg>
+          </div>
+          <div>
+            <h1>댕차박 <span class="brand-en">DaengChabak</span></h1>
+            <p>기아 셀토스(SUV) 기준 · 1인 솔로 차박 &amp; 반려견 동반 여행 코스 플래너</p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <div class="save-pill" id="saveStatus">
+            <span class="save-dot"></span>
+            <span>브라우저 자동 저장됨</span>
+          </div>
+          <button type="button" class="btn-hero" id="btnExport">데이터 백업</button>
+          <button type="button" class="btn-hero" id="btnImportTrigger">불러오기</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
+          <button type="button" class="btn-hero" id="btnResetAll">초기화</button>
+        </div>
+      </div>
+
+      <!-- 4칸 핵심 현황 요약 -->
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">타임라인 일정</div>
+          <div class="summary-value" id="sumTimeline">0개</div>
+          <div class="summary-sub" id="sumDays">총 2일차 계획</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">준비물 체크</div>
+          <div class="summary-value" id="sumChecklist">0%</div>
+          <div class="summary-sub" id="sumCheckCount">0 / 0 챙김</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">예상 총 여행비</div>
+          <div class="summary-value" id="sumBudget">0원</div>
+          <div class="summary-sub" id="sumExpenseCount">지출 메모 0건</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">캘린더·별점</div>
+          <div class="summary-value" id="sumCalendar">0일</div>
+          <div class="summary-sub" id="sumRatings">별점 평가 0곳</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================================
+         기아 셀토스(SUV) 기준 평탄화 가이드 카드 (접기/펼치기 가능)
+    =========================================================== -->
+    <section class="seltos-banner" aria-label="내 차 셀토스 평탄화 가이드">
+      <button type="button" class="seltos-header" id="seltosToggleBtn">
+        <div class="seltos-title-wrap">
+          <span class="seltos-badge">내 차 기준</span>
+          <span class="seltos-title">🚗 기아 셀토스(Seltos) SUV 1인 + 반려견 평탄화 참고 가이드</span>
+        </div>
+        <span class="seltos-toggle-label" id="seltosToggleText">접기 ▲</span>
+      </button>
+
+      <div class="seltos-body" id="seltosBody">
+        <div>
+          <div class="seltos-specs">
+            <div class="spec-box">
+              <div class="k">폴딩 길이 (참고)</div>
+              <div class="v">약 170~175cm</div>
+            </div>
+            <div class="spec-box">
+              <div class="k">실내 너비 (참고)</div>
+              <div class="v">약 100~128cm</div>
+            </div>
+            <div class="spec-box">
+              <div class="k">실내 높이 (참고)</div>
+              <div class="v">약 73~78cm</div>
+            </div>
+          </div>
+          <ul class="seltos-tips">
+            <li><strong>단차 보완 필수:</strong> 2열을 접으면 살짝 경사가 생기므로 <strong>두께 8~10cm 자충매트</strong>나 평탄화 보드·수납함을 깔면 훨씬 편안해요.</li>
+            <li><strong>앞좌석 틈새 채우기:</strong> 1열 좌석을 앞으로 밀고 남는 공간에 확장 보드·틈새 쿠션이나 가방을 받치면 170cm대 키도 1인+강아지가 여유롭게 잘 수 있어요.</li>
+            <li><strong>환기 &amp; 안전:</strong> 무시동히터·버너 사용 전후에는 <strong>차박 모기장 + 틈새 환기 + 일산화탄소 경보기</strong>를 꼭 챙겨 주세요.</li>
+          </ul>
+        </div>
+
+        <!-- 셀토스 평탄화 공간 간이 도식 (인라인 SVG) -->
+        <div class="seltos-diagram">
+          <svg viewBox="0 0 320 118" width="100%" style="max-width:340px;" aria-hidden="true">
+            <rect x="14" y="18" width="292" height="82" rx="14" fill="#FFFDF9" stroke="#2D4F3E" stroke-width="2"/>
+            <!-- 1열 시트 영역 -->
+            <rect x="24" y="28" width="52" height="62" rx="8" fill="#E3DBCD"/>
+            <text x="50" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#5A635D">1열</text>
+            <!-- 틈새 확장 공간 -->
+            <rect x="82" y="28" width="28" height="62" rx="6" fill="#FAEAE2" stroke="#C86D44" stroke-dasharray="3 2"/>
+            <text x="96" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#A95732">틈새</text>
+            <!-- 자충매트 취침 공간 -->
+            <rect x="116" y="28" width="180" height="62" rx="10" fill="#E6EFEA" stroke="#2D4F3E"/>
+            <text x="195" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#1F382B">1인 취침 (자충매트 8~10cm)</text>
+            <text x="195" y="73" text-anchor="middle" font-size="10" font-weight="700" fill="#C86D44">🐾 강아지 방석·담요 자리</text>
+            <!-- 길이 화살표 -->
+            <line x1="82" y1="12" x2="296" y2="12" stroke="#2D4F3E" stroke-width="1.5"/>
+            <text x="189" y="10" text-anchor="middle" font-size="9" font-weight="800" fill="#2D4F3E">약 170~175cm (앞좌석 이동 시)</text>
+            <!-- 너비 표시 -->
+            <text x="189" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#656E68">휠하우스 사이 최소 폭 약 100cm · 트렁크 폭 약 128cm (측정 연식별 상이)</text>
+          </svg>
+          <div class="seltos-diagram-cap">실제 매트 구매 전, 주인님 셀토스 연식의 실측 사이즈를 한 번 더 확인해 주세요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         메인 탭 바
+    =========================================================== -->
+    <nav class="tabs-bar" role="tablist" aria-label="주요 메뉴">
+      <button type="button" class="tab-btn active" data-tab="spots" role="tab">🧭 추천 코스</button>
+      <button type="button" class="tab-btn" data-tab="timeline" role="tab">🗓️ 타임라인</button>
+      <button type="button" class="tab-btn" data-tab="calendar" role="tab">📅 캘린더·메모</button>
+      <button type="button" class="tab-btn" data-tab="checklist" role="tab">🎒 체크리스트</button>
+      <button type="button" class="tab-btn" data-tab="budget" role="tab">💰 예산·계산기</button>
+    </nav>
+
+    <!-- ==========================================================
+         탭 1: 반려견 동반 & 차박 추천 코스 탐색
+    =========================================================== -->
+    <section id="tab-spots" class="tab-panel active">
+      <div class="panel-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🧭 반려견 동반 &amp; 차박 추천 코스</h2>
+            <p class="section-desc">강원 동해안·강릉·양양 6곳 + 경기 주변 가까운 곳 5곳 포함 총 15곳! 별점을 눌러 나만의 랭킹을 남겨보세요.</p>
+          </div>
+          <div class="spot-count" id="spotCountText">15곳 표시 중</div>
+        </div>
+
+        <div class="notice-box">
+          <span>ℹ️</span>
+          <span>차박 허용 구역, 반려견 출입 규정, 주변 24시 동물병원 운영 여부는 계절·지자체 방침에 따라 수시로 바뀔 수 있어요. 출발 전 네이버/카카오 지도와 캠핑장 공지로 최신 정보를 꼭 확인해 주세요.</span>
+        </div>
+
+        <!-- 검색 + 정렬 -->
+        <div class="filter-controls">
+          <input type="search" class="input" id="spotSearch" placeholder="코스명, 지역, 키워드 검색 (예: 강릉, 양양, 가평, 오프리쉬, 계곡)" />
+          <select class="select" id="spotSort" style="min-width:165px;">
+            <option value="default">정렬: 기본 추천순</option>
+            <option value="rating">정렬: 내 별점 높은순</option>
+            <option value="easy">정렬: 차박 난이도 낮은순</option>
+          </select>
+        </div>
+
+        <!-- 지역 필터 -->
+        <div class="filter-group">
+          <span class="filter-label">지역</span>
+          <div class="chip-row" id="regionFilters"></div>
+        </div>
+
+        <!-- 조건 필터 (다중 선택) -->
+        <div class="filter-group">
+          <span class="filter-label">조건</span>
+          <div class="chip-row" id="condFilters"></div>
+        </div>
+      </div>
+
+      <div id="spotGrid" class="spot-grid"></div>
+    </section>
+
+    <!-- ==========================================================
+         탭 2: 나만의 차박 타임라인 일정표 (1인 기준)
+    =========================================================== -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="panel-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🗓️ 나만의 차박 타임라인 일정표</h2>
+            <p class="section-desc">1인 동선과 셀토스 세팅 순서에 맞춰 일차별 일정을 관리해 보세요.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="btnLoadTemplate">기본 템플릿 불러오기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddDay">+ 일차 추가</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="btnDeleteDay">현재 일차 삭제</button>
+          </div>
+        </div>
+
+        <div class="day-tabs" id="dayTabs"></div>
+
+        <div class="timeline-layout">
+          <!-- 일정 입력 / 수정 폼 -->
+          <div class="panel-card" style="background:var(--bg); margin:0;">
+            <h3 style="font-size:1rem; font-weight:800; color:var(--green-dark); margin-bottom:12px;" id="tlFormTitle">새 일정 추가</h3>
+            <form id="timelineForm" class="timeline-form-grid">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                  <label class="field-label" for="tlTime">시간</label>
+                  <input type="time" class="input" id="tlTime" value="15:00" required />
+                </div>
+                <div>
+                  <label class="field-label" for="tlCategory">카테고리</label>
+                  <select class="select" id="tlCategory">
+                    <option value="이동">🚗 이동</option>
+                    <option value="평탄화·세팅">🛏️ 평탄화·세팅</option>
+                    <option value="산책·놀이">🐾 산책·놀이</option>
+                    <option value="식사">🍳 식사</option>
+                    <option value="휴식">🎬 휴식</option>
+                    <option value="철수">🧹 철수</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="tlPlace">장소 / 일정 제목</label>
+                <input type="text" class="input" id="tlPlace" placeholder="예: 셀토스 2열 폴딩 및 자충매트 세팅" required />
+              </div>
+              <div>
+                <label class="field-label" for="tlMemo">메모</label>
+                <textarea class="textarea" id="tlMemo" placeholder="주차 위치, 화장실 거리, 강아지 산책 주의사항 등을 적어두세요."></textarea>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-accent" style="flex:1;" id="tlSubmitBtn">일정 추가하기</button>
+                <button type="button" class="btn btn-outline" id="tlCancelEditBtn" style="display:none;">취소</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 일정 타임라인 목록 -->
+          <div>
+            <div id="timelineList" class="timeline-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         탭 3: 여행 캘린더 & 날짜별 메모
+    =========================================================== -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="calendar-layout">
+        <!-- 월간 달력 -->
+        <div class="panel-card">
+          <div class="cal-header">
+            <h2 class="cal-month-title" id="calMonthTitle">2026년 12월</h2>
+            <div class="cal-nav">
+              <button type="button" class="btn btn-outline btn-sm" id="calPrevBtn">◀ 이전 달</button>
+              <button type="button" class="btn btn-soft btn-sm" id="calTodayBtn">오늘</button>
+              <button type="button" class="btn btn-outline btn-sm" id="calNextBtn">다음 달 ▶</button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays">
+            <div class="cal-weekday sun">일</div>
+            <div class="cal-weekday">월</div>
+            <div class="cal-weekday">화</div>
+            <div class="cal-weekday">수</div>
+            <div class="cal-weekday">목</div>
+            <div class="cal-weekday">금</div>
+            <div class="cal-weekday sat">토</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div class="cal-legend">
+            <span><i class="cal-dot course"></i>방문 코스 등록</span>
+            <span><i class="cal-dot memo"></i>여행 메모</span>
+            <span><i class="cal-dot cost"></i>지출 메모</span>
+          </div>
+        </div>
+
+        <!-- 선택 날짜 메모 편집 패널 -->
+        <div class="panel-card">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h3 class="section-title" style="font-size:1.05rem;">📝 날짜별 코스 &amp; 메모</h3>
+              <p class="section-desc" id="calSelectedDateLabel">날짜를 선택해 주세요</p>
+            </div>
+          </div>
+
+          <form id="calendarMemoForm" style="display:grid; gap:11px;">
+            <div>
+              <label class="field-label" for="calSpotSelect">추천 코스 연결 (선택)</label>
+              <select class="select" id="calSpotSelect"></select>
+            </div>
+            <div>
+              <label class="field-label" for="calCourseText">일정 제목 / 장소 직접 입력</label>
+              <input type="text" class="input" id="calCourseText" placeholder="예: 양양 하조대 1박 2일 솔로 차박" />
+            </div>
+            <div>
+              <label class="field-label" for="calMemoText">여행 메모</label>
+              <textarea class="textarea" id="calMemoText" placeholder="날씨 확인, 체크인 시간, 강아지 컨디션, 챙겨야 할 특이사항 등을 자유롭게 기록하세요."></textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 140px; gap:8px;">
+              <div>
+                <label class="field-label" for="calCostMemo">간단 지출 메모</label>
+                <input type="text" class="input" id="calCostMemo" placeholder="예: 주유비 + 간식" />
+              </div>
+              <div>
+                <label class="field-label" for="calCostAmount">금액 (원)</label>
+                <input type="number" class="input" id="calCostAmount" min="0" step="100" placeholder="0" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">이 날짜 메모 저장</button>
+              <button type="button" class="btn btn-soft btn-sm" id="btnPushCalCostToExpense">지출 메모장에도 추가</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" id="btnDeleteCalMemo">삭제</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 저장된 캘린더 메모 모아보기 -->
+      <div class="panel-card" style="margin-top:16px;">
+        <h3 class="section-title" style="font-size:1rem;">📌 저장된 날짜별 코스·메모 모아보기</h3>
+        <div id="savedMemoList" class="saved-memo-list"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         탭 4: 특화 준비물 체크리스트 (4종)
+    =========================================================== -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="panel-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🎒 특화 준비물 체크리스트 (4종)</h2>
+            <p class="section-desc">체크할 때마다 상단 진행률 바가 실시간으로 채워져요. 셀토스 단차 보완용품도 챙겨두었어요.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnUncheckAll">전체 체크 해제</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnRestoreChecklist">기본 목록 복원</button>
+          </div>
+        </div>
+
+        <!-- 전체 진행률 바 -->
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="overallProgressLabel">전체 준비 진행률</span>
+            <span id="overallProgressText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressBar" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <!-- 사용자 직접 추가 -->
+        <form id="addCheckForm" class="add-check-row">
+          <select class="select" id="addCheckCat">
+            <option value="차박/평탄화">차박/평탄화</option>
+            <option value="강아지 전용">강아지 전용</option>
+            <option value="1인 식사/조리">1인 식사/조리</option>
+            <option value="안전/개인">안전/개인</option>
+          </select>
+          <input type="text" class="input" id="addCheckText" placeholder="직접 추가할 준비물 입력 (예: 강아지 구명조끼, 접이식 의자)" required />
+          <button type="submit" class="btn btn-accent">+ 항목 추가</button>
+        </form>
+
+        <!-- 카테고리 4종 그리드 -->
+        <div id="checklistGrid" class="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         탭 5: 예산 계산기 & 여행비 메모 & 미니 계산기
+    =========================================================== -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="budget-top-grid">
+        <!-- 항목별 예산 입력 -->
+        <div class="panel-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">💰 1인 차박 예산 계산기</h2>
+              <p class="section-desc">항목별 금액을 입력하면 총 예상 비용과 비중 막대 그래프가 자동 계산됩니다.</p>
+            </div>
+          </div>
+
+          <div class="budget-total-box">
+            <div>
+              <div style="font-size:0.82rem; opacity:0.84;">총 예상 여행비</div>
+              <div class="budget-total-amount" id="budgetTotalText">0원</div>
+            </div>
+            <div style="text-align:right; font-size:0.82rem; opacity:0.9;" id="budgetMemoDiff">
+              상세 지출 메모 합계: 0원
+            </div>
+          </div>
+
+          <div id="budgetInputs"></div>
+        </div>
+
+        <!-- 항목별 비중 막대 그래프 -->
+        <div class="panel-card">
+          <h3 class="section-title" style="font-size:1.05rem; margin-bottom:14px;">📊 항목별 비중 막대 그래프</h3>
+          <div id="budgetBarChart" class="bar-chart"></div>
+        </div>
+      </div>
+
+      <!-- 유류비 추정기 + 미니 사칙연산 계산기 -->
+      <div class="budget-tools-grid">
+        <div class="panel-card">
+          <h3 class="section-title" style="font-size:1.05rem; margin-bottom:4px;">⛽ 셀토스 유류비 자동 추정기</h3>
+          <p class="section-desc" style="margin-bottom:12px;">왕복 거리와 평균 연비(참고 기본값 12.5km/L)로 예상 유류비를 바로 계산해요.</p>
+          <div class="fuel-grid">
+            <div>
+              <label class="field-label" for="fuelDist">왕복 주행거리 (km)</label>
+              <input type="number" class="input" id="fuelDist" min="0" value="320" />
+            </div>
+            <div>
+              <label class="field-label" for="fuelEff">셀토스 평균 연비 (km/L)</label>
+              <input type="number" class="input" id="fuelEff" min="1" step="0.1" value="12.5" />
+            </div>
+            <div>
+              <label class="field-label" for="fuelPrice">휘발유 가격 (원/L)</label>
+              <input type="number" class="input" id="fuelPrice" min="0" step="10" value="1650" />
+            </div>
+            <div>
+              <label class="field-label" for="fuelToll">왕복 톨게이트비 (원)</label>
+              <input type="number" class="input" id="fuelToll" min="0" step="100" value="12000" />
+            </div>
+          </div>
+          <div class="fuel-result" id="fuelResultBox"></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" id="btnApplyFuelToBudget">예산의 '유류비/톨게이트비'에 바로 반영</button>
+        </div>
+
+        <!-- 미니 사칙연산 계산기 -->
+        <div class="panel-card">
+          <h3 class="section-title" style="font-size:1.05rem; margin-bottom:4px;">🧮 여행비 미니 계산기</h3>
+          <p class="section-desc" style="margin-bottom:12px;">간식값·더치페이·주유비 계산할 때 바로 두드려 보세요.</p>
+          <div class="mini-calc">
+            <div class="calc-display">
+              <div class="calc-expr" id="calcExpr">&nbsp;</div>
+              <div class="calc-val" id="calcVal">0</div>
+            </div>
+            <div class="calc-keys" id="calcKeys">
+              <button type="button" class="calc-key clear" data-action="clear">C</button>
+              <button type="button" class="calc-key op" data-action="back">⌫</button>
+              <button type="button" class="calc-key op" data-op="/">÷</button>
+              <button type="button" class="calc-key op" data-op="*">×</button>
+
+              <button type="button" class="calc-key" data-num="7">7</button>
+              <button type="button" class="calc-key" data-num="8">8</button>
+              <button type="button" class="calc-key" data-num="9">9</button>
+              <button type="button" class="calc-key op" data-op="-">−</button>
+
+              <button type="button" class="calc-key" data-num="4">4</button>
+              <button type="button" class="calc-key" data-num="5">5</button>
+              <button type="button" class="calc-key" data-num="6">6</button>
+              <button type="button" class="calc-key op" data-op="+">+</button>
+
+              <button type="button" class="calc-key" data-num="1">1</button>
+              <button type="button" class="calc-key" data-num="2">2</button>
+              <button type="button" class="calc-key" data-num="3">3</button>
+              <button type="button" class="calc-key eq" data-action="eq">=</button>
+
+              <button type="button" class="calc-key span2" data-num="0">0</button>
+              <button type="button" class="calc-key" data-num=".">.</button>
+              <button type="button" class="calc-key op" data-action="send" title="결과를 아래 여행비 메모 금액에 넣기">넣기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 여행비 상세 메모장 -->
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" style="font-size:1.05rem;">🧾 여행비 메모장 (실제 지출 기록)</h3>
+            <p class="section-desc">영수증·간식·캠핑장 비용을 메모해 두고, 원클릭으로 위 예산 항목에 합산 반영할 수 있어요.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="btnSyncExpensesToBudget">메모 합계를 위 예산에 반영</button>
+        </div>
+
+        <form id="expenseForm" class="expense-form">
+          <input type="date" class="input" id="expDate" required />
+          <select class="select" id="expCat"></select>
+          <input type="text" class="input" id="expMemo" placeholder="내용 메모 (예: 강릉 주유소, 강아지 수제간식)" required />
+          <input type="number" class="input" id="expAmount" min="0" step="100" placeholder="금액 (원)" required />
+          <button type="submit" class="btn btn-accent">기록 추가</button>
+        </form>
+
+        <div class="expense-table-wrap" id="expenseTableWrap"></div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      댕차박 (DaengChabak) · 모든 데이터는 외부 서버로 전송되지 않고 현재 브라우저의 저장공간(localStorage)에만 안전하게 자동 저장됩니다.
+    </footer>
+  </div>
+
+  <!-- ==========================================================
+       모달: '내 코스에 담기' (타임라인 일차 선택)
+  =========================================================== -->
+  <div class="modal-backdrop" id="addToTimelineModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">🗓️ 타임라인에 코스 담기</h3>
+        <button type="button" class="icon-btn" data-close-modal="addToTimelineModal">✕</button>
+      </div>
+      <p id="modalSpotSummary" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;"></p>
+      <div style="display:grid; gap:10px;">
+        <div>
+          <label class="field-label" for="modalDaySelect">담을 일차 선택</label>
+          <select class="select" id="modalDaySelect"></select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-label" for="modalTimeInput">예상 도착 시간</label>
+            <input type="time" class="input" id="modalTimeInput" value="14:30" />
+          </div>
+          <div>
+            <label class="field-label" for="modalCatSelect">카테고리</label>
+            <select class="select" id="modalCatSelect">
+              <option value="이동">🚗 이동</option>
+              <option value="평탄화·세팅">🛏️ 평탄화·세팅</option>
+              <option value="산책·놀이">🐾 산책·놀이</option>
+              <option value="휴식">🎬 휴식</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="addToTimelineModal">취소</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmAddTimeline">내 코스에 담기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       모달: '캘린더에 담기' (날짜 선택)
+  =========================================================== -->
+  <div class="modal-backdrop" id="addToCalendarModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">📅 캘린더에 코스 연결하기</h3>
+        <button type="button" class="icon-btn" data-close-modal="addToCalendarModal">✕</button>
+      </div>
+      <p id="modalCalSpotSummary" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;"></p>
+      <div style="display:grid; gap:10px;">
+        <div>
+          <label class="field-label" for="modalCalDate">방문 예정 날짜</label>
+          <input type="date" class="input" id="modalCalDate" />
+        </div>
+        <div>
+          <label class="field-label" for="modalCalNote">한줄 메모 (선택)</label>
+          <input type="text" class="input" id="modalCalNote" placeholder="예: 일출 보러 새벽 출발, 바람막이 챙기기" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="addToCalendarModal">취소</button>
+        <button type="button" class="btn btn-accent" id="btnConfirmAddCalendar">캘린더에 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       댕차박 (DaengChabak) 핵심 JavaScript
+       - 외부 라이브러리 없음 (순수 Vanilla JS)
+       - 모든 데이터는 브라우저 localStorage 자동 저장
+    ============================================================ */
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------
+         1. 상수 및 기본 데이터 정의
+      ------------------------------------------------------------ */
+      const STORAGE_KEY = "daengchabak_v1_state";
+
+      // 지역 필터 목록
+      const REGIONS = ["전체", "경기", "강원", "충청", "경상", "전라", "제주"];
+
+      // 조건 필터 목록
+      const CONDITIONS = [
+        { key: "오프리쉬", label: "🐕 오프리쉬 가능" },
+        { key: "대형견", label: "🦮 대형견 가능" },
+        { key: "평탄화/화장실", label: "🚻 평탄화/화장실 인근" },
+        { key: "뷰맛집", label: "🌅 뷰맛집" },
+        { key: "계곡/바다", label: "🌊 계곡/바다" },
+        { key: "셀토스딱맞음", label: "🚗 셀토스 딱 맞음" }
+      ];
+
+      // 예산 항목 카테고리 & 막대 그래프 색상
+      const BUDGET_CATEGORIES = [
+        { key: "fuel", label: "유류비/톨게이트비", color: "#2D4F3E" },
+        { key: "site", label: "차박지/캠핑장 요금", color: "#4B745E" },
+        { key: "myFood", label: "내 식비", color: "#C86D44" },
+        { key: "dog", label: "강아지 간식/용품비", color: "#D99B38" },
+        { key: "etc", label: "기타", color: "#467289" }
+      ];
+
+      // 체크리스트 4개 카테고리 기본 항목 (셀토스 단차 보완 반영)
+      const DEFAULT_CHECKLIST = [
+        // 차박/평탄화
+        { id: "c1", category: "차박/평탄화", text: "자충매트 (셀토스 단차 보완용 8~10cm 권장)", done: false },
+        { id: "c2", category: "차박/평탄화", text: "앞좌석 틈새 쿠션 / 평탄화 확장 보드", done: false },
+        { id: "c3", category: "차박/평탄화", text: "무시동히터 / 전기장판", done: false },
+        { id: "c4", category: "차박/평탄화", text: "차박 모기장 (환기용)", done: false },
+        { id: "c5", category: "차박/평탄화", text: "암막커튼 / 차량용 가림막", done: false },
+        { id: "c6", category: "차박/평탄화", text: "파워뱅크", done: false },
+        { id: "c7", category: "차박/평탄화", text: "일산화탄소 경보기 (필수 안전)", done: false },
+
+        // 강아지 전용
+        { id: "d1", category: "강아지 전용", text: "사료 / 간식 (여유분 포함)", done: false },
+        { id: "d2", category: "강아지 전용", text: "접이식 물그릇", done: false },
+        { id: "d3", category: "강아지 전용", text: "배변봉투 (넉넉하게)", done: false },
+        { id: "d4", category: "강아지 전용", text: "하네스 / 리드줄 (여분 1개 추천)", done: false },
+        { id: "d5", category: "강아지 전용", text: "이동장 (켄넬)", done: false },
+        { id: "d6", category: "강아지 전용", text: "강아지용 방석 / 담요", done: false },
+        { id: "d7", category: "강아지 전용", text: "발세정제 / 물티슈", done: false },
+        { id: "d8", category: "강아지 전용", text: "진드기 방지제", done: false },
+        { id: "d9", category: "강아지 전용", text: "응급키트 (지혈제, 소독약, 붕대)", done: false },
+
+        // 1인 식사/조리
+        { id: "f1", category: "1인 식사/조리", text: "코펠 / 버너", done: false },
+        { id: "f2", category: "1인 식사/조리", text: "1인용 간편식 (라면/밀키트/햇반)", done: false },
+        { id: "f3", category: "1인 식사/조리", text: "보온병 (따뜻한 물·커피)", done: false },
+        { id: "f4", category: "1인 식사/조리", text: "물 (내 식수 + 강아지 급수용)", done: false },
+        { id: "f5", category: "1인 식사/조리", text: "쓰레기봉투 / 음식물 지퍼백", done: false },
+
+        // 안전/개인
+        { id: "s1", category: "안전/개인", text: "보조배터리 / 충전 케이블", done: false },
+        { id: "s2", category: "안전/개인", text: "랜턴 / 헤드랜턴", done: false },
+        { id: "s3", category: "안전/개인", text: "호루라기 (1인 안전용)", done: false },
+        { id: "s4", category: "안전/개인", text: "개인 세면도구 / 여벌 양말·겉옷", done: false }
+      ];
+
+      // 추천 코스 샘플 데이터 (총 15곳: 강원 동해안·강릉·양양 6곳 + 경기 주변 5곳 + 타 지역 4곳)
+      const SPOTS = [
+        // ---- 강원도 동해안 · 강릉 · 양양 (6곳) ----
+        {
+          id: "gw-1",
+          name: "강릉 남항진·안목 솔바람 해변 인근",
+          region: "강원",
+          area: "강원 강릉시 남항진·안목 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "잔잔한 파도 소리와 솔밭 산책로를 함께 즐기기 좋아 1인 첫 바다 차박 코스로 인기가 높은 참고 구역이에요.",
+          conditions: ["평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "인근 공영 화장실 O / 개수대(일부 구역·방문 전 확인)",
+          petRule: "목줄 필수 · 배변봉투 지참 · 소/중형견 권장(대형견 구역별 확인)",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "강릉시 내 24시·야간 응급 동물병원 참고 (차량 약 15~20분, 방문 전 운영 여부 확인)",
+          seltosFit: "평탄한 포장·다짐 주차면 위주라 셀토스 단차 보완 매트만 깔면 세팅이 매우 쉬워요."
+        },
+        {
+          id: "gw-2",
+          name: "강릉 사근진·경포 북측 소나무숲 주변",
+          region: "강원",
+          area: "강원 강릉시 경포 북측·사근진 권역",
+          theme: "view",
+          difficulty: "초보",
+          summary: "해변 일출 뷰와 그늘진 소나무 산책 코스가 가까워 아침 강아지 산책 만족도가 높아요.",
+          conditions: ["평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "인근 공중화장실 O / 개수대 X (캠핑장 이용 시 O)",
+          petRule: "목줄 2m 이내 · 성수기 백사장 출입 제한 여부 사전 확인",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "강릉 도심 24시 동물병원 권역 참고 (차량 약 15분 내외)",
+          seltosFit: "해풍이 강한 날엔 셀토스 트렁크를 바다 반대편으로 두면 아늑하고 안전해요."
+        },
+        {
+          id: "gw-3",
+          name: "양양 죽도·남애항 오션뷰 인근",
+          region: "강원",
+          area: "강원 양양군 현남면 죽도·남애 권역",
+          theme: "sea",
+          difficulty: "보통",
+          summary: "동해안 특유의 푸른 바다와 감성적인 항구 풍경이 어우러져 차 안에서 영화를 보거나 커피 마시기 좋아요.",
+          conditions: ["뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O (항구·해변 인근) / 개수대 유료 캠핑장 위주",
+          petRule: "목줄 필수 · 켄넬 지참 권장 · 애견 동반 카페 다수",
+          vehicle: "SUV(셀토스 딱 맞음) · 소형 밴 가능",
+          vet24: "강릉·속초 권역 24시 응급 동물병원 참고 (차량 약 25~35분, 야간 확인 필수)",
+          seltosFit: "서핑 성수기엔 자리가 좁을 수 있어 컴팩트한 셀토스 차체 크기가 큰 장점이에요."
+        },
+        {
+          id: "gw-4",
+          name: "양양 하조대·잔교리 해변 인근 캠핑 구역",
+          region: "강원",
+          area: "강원 양양군 현북면 하조대 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "탁 트인 동해 수평선과 비교적 평탄한 노면 덕분에 초보 솔로 차박러와 대형견 보호자도 자주 찾는 코스예요.",
+          conditions: ["대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대(캠핑장 구역 이용 시 O)",
+          petRule: "목줄 필수 · 대형견 가능(지정 구역·매너 규정 준수)",
+          vehicle: "SUV(셀토스 딱 맞음) · 대형 SUV · 밴 가능",
+          vet24: "속초·강릉 24시 동물병원 참고 (차량 약 25~35분, 연락처 미리 저장 권장)",
+          seltosFit: "주차 구획이 넉넉한 편이라 트렁크 도어 텐트/타프 세팅 없이도 1인 차박에 알맞아요."
+        },
+        {
+          id: "gw-5",
+          name: "양양 법수치계곡·어성전 애견동반 캠핑지",
+          region: "강원",
+          area: "강원 양양군 현북면 어성전·법수치 권역",
+          theme: "valley",
+          difficulty: "보통",
+          summary: "맑은 계곡물 소리가 들리는 숲속 코스로, 울타리 있는 애견 전용 캠핑 사이트 선택 시 오프리쉬 놀이도 가능해요.",
+          conditions: ["오프리쉬", "대형견", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 온수 개수대 O (민간 애견캠핑장 기준)",
+          petRule: "지정 울타리 내 오프리쉬 가능 · 공용 공간 목줄 필수 · 대형견 가능",
+          vehicle: "SUV(셀토스 추천) · 지상고 낮은 승용 주의",
+          vet24: "속초 권역 야간/24시 동물병원 참고 (차량 약 30분 이상)",
+          seltosFit: "약간 경사진 진입로와 비포장 구간에서 셀토스 SUV 지상고가 유리해요. 진드기 방지제 필수!"
+        },
+        {
+          id: "gw-6",
+          name: "동해 망상해변 오토캠핑·차박 구역 인근",
+          region: "강원",
+          area: "강원 동해시 망상동 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "시설 관리가 깔끔하고 산책 동선이 넓어 1인 차박 입문자가 안전하게 하룻밤 머물기 좋은 동해안 대표 권역이에요.",
+          conditions: ["대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대 O / 편의시설 인접(구역별 확인)",
+          petRule: "반려견 지정 사이트 사전 예약 확인 · 목줄 필수 · 대형견 가능 여부 확인",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 · 밴 가능",
+          vet24: "동해·강릉 권역 24시 응급 동물병원 참고 (차량 약 25~35분)",
+          seltosFit: "수평이 잘 잡힌 사이트가 많아 셀토스 단차 보완 시간이 크게 줄어들어요."
+        },
+
+        // ---- 경기도 주변 가까운 곳 (5곳) ----
+        {
+          id: "gg-1",
+          name: "가평 자라섬·북한강변 차박 캠핑장",
+          region: "경기",
+          area: "경기 가평군 가평읍 북한강 권역",
+          theme: "valley",
+          difficulty: "초보",
+          summary: "서울·경기에서 가볍게 떠나기 좋은 근교 코스로, 강변 산책로와 반려견 놀이터 시설이 가까워요.",
+          conditions: ["오프리쉬", "대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대 O / 샤워실(캠핑장 기준)",
+          petRule: "전용 놀이터 오프리쉬 가능 · 일반 산책로 목줄 필수 · 대형견 가능 구역 확인",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 · 밴 가능",
+          vet24: "남양주·춘천 권역 24시 응급 동물병원 참고 (차량 약 30~40분)",
+          seltosFit: "퇴근 후 금요일 저녁에 셀토스로 1~1.5시간 달려가 1박하기 딱 좋아요."
+        },
+        {
+          id: "gg-2",
+          name: "양평 두물머리·남한강 수변 인근 캠핑지",
+          region: "경기",
+          area: "경기 양평군 양서면·강상면 권역",
+          theme: "view",
+          difficulty: "초보",
+          summary: "이른 아침 물안개가 피어오르는 뷰맛집! 가까운 거리라 장거리 운전이 부담스러운 날 추천해요.",
+          conditions: ["평탄화/화장실", "뷰맛집", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대(캠핑장 이용 시 O)",
+          petRule: "목줄 필수 · 케이지 지참 시 일부 실내 휴게공간 동반 가능",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "하남·구리·남양주 24시 동물병원 참고 (차량 약 25~35분)",
+          seltosFit: "왕복 주행거리가 짧아 유류비 부담이 적고 주말 당일 피크닉 차박에도 좋아요."
+        },
+        {
+          id: "gg-3",
+          name: "연천 임진강·재인폭포 인근 자연 차박지",
+          region: "경기",
+          area: "경기 연천군 연천읍·미산면 권역",
+          theme: "valley",
+          difficulty: "보통",
+          summary: "한적하고 조용하게 별 보기 좋은 북부 계곡·강변 코스. 강아지와 조용한 자연 산책을 원할 때 제격이에요.",
+          conditions: ["오프리쉬", "대형견", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O (야간 조명 확인) / 개수대(인근 캠핑장 기준)",
+          petRule: "지정 울타리·독립 사이트 오프리쉬 가능 · 대형견 가능 · 진드기 주의",
+          vehicle: "SUV(셀토스 추천) · 밴 가능",
+          vet24: "의정부·양주 권역 24시 동물병원 참고 (차량 약 35~45분)",
+          seltosFit: "밤에 기온이 빠르게 떨어지므로 셀토스 암막커튼 + 전기장판/파워뱅크 조합을 추천해요."
+        },
+        {
+          id: "gg-4",
+          name: "포천 산정호수·백운계곡 애견동반 캠핑장",
+          region: "경기",
+          area: "경기 포천시 영북면·이동면 권역",
+          theme: "valley",
+          difficulty: "초보",
+          summary: "시원한 계곡과 호수 둘레길을 하루에 같이 즐길 수 있어 봄~가을 시즌 만족도가 높은 경기 북부 코스예요.",
+          conditions: ["대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대 O / 온수 시설(캠핑장 기준)",
+          petRule: "목줄 필수 · 대형견 가능(예약 시 견종/몸무게 사전 안내 권장)",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "의정부·포천 인근 24시·야간 동물병원 참고 (차량 약 30~40분)",
+          seltosFit: "나무 그늘 사이트가 많아 한낮에도 셀토스 창문 모기장만 달면 쾌적하게 쉴 수 있어요."
+        },
+        {
+          id: "gg-5",
+          name: "화성 궁평항·제부도 해안 인근",
+          region: "경기",
+          area: "경기 화성시 서신면 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "경기 남부에서 서해 노을을 가장 편하게 볼 수 있는 코스! 평지가 넓어 초보 차박 세팅 연습용으로도 좋아요.",
+          conditions: ["평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "공영 화장실 O / 개수대 X (먹거리·편의점 인접)",
+          petRule: "목줄 필수 · 해안가 갯벌 출입 후 발세정제/물티슈 필수",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "화성·수원·안산 권역 24시 동물병원 참고 (차량 약 30~40분)",
+          seltosFit: "노을 감상 후 1~2시간이면 집으로 돌아올 수 있어 일요 반박 차박에도 추천해요."
+        },
+
+        // ---- 타 권역 샘플 (4곳) ----
+        {
+          id: "cc-1",
+          name: "충남 태안 꽃지해변 솔밭 인근",
+          region: "충청",
+          area: "충남 태안군 안면읍 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "황금빛 서해 일몰과 넓은 백사장 산책이 매력적인 태안 대표 반려견 동반 차박 권역이에요.",
+          conditions: ["대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대(캠핑장 구역 O)",
+          petRule: "목줄 필수 · 대형견 가능 구역 확인 · 성수기 시간대별 제한 확인",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 · 밴 가능",
+          vet24: "서산·당진 권역 24시 동물병원 참고 (차량 약 40~50분)",
+          seltosFit: "솔밭 아래 평탄한 노면이 많아 자충매트 수평 잡기가 편해요."
+        },
+        {
+          id: "gs-1",
+          name: "경북 영덕 고래불해변 오토캠핑 인근",
+          region: "경상",
+          area: "경북 영덕군 병곡면 권역",
+          theme: "sea",
+          difficulty: "초보",
+          summary: "길고 시원하게 뻗은 해변과 깔끔한 캠핑 인프라 덕분에 장거리 동해안 종주 차박 때 들르기 좋아요.",
+          conditions: ["대형견", "평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대 O / 데크·파쇄석 구역",
+          petRule: "반려견 동반 가능 사이트 사전 확인 · 목줄 필수",
+          vehicle: "SUV(셀토스 딱 맞음) · 밴 가능",
+          vet24: "포항 권역 24시 응급 동물병원 참고 (차량 약 45~55분)",
+          seltosFit: "바닷바람이 부는 계절에는 셀토스 윈드스크린/차박 모기장 챙기면 좋아요."
+        },
+        {
+          id: "jl-1",
+          name: "전북 부안 격포·변산 해변 차박 구역",
+          region: "전라",
+          area: "전북 부안군 변산면 권역",
+          theme: "view",
+          difficulty: "보통",
+          summary: "채석강 기암절벽과 노을이 어우러지는 감성 뷰맛집! 조용한 산책로와 바다 풍경을 함께 즐길 수 있어요.",
+          conditions: ["평탄화/화장실", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "화장실 O / 개수대(캠핑장 구역 기준)",
+          petRule: "목줄 필수 · 켄넬 지참 권장 · 데크 탐방로 매너 준수",
+          vehicle: "SUV(셀토스 딱 맞음) · 승용 가능",
+          vet24: "군산·익산·전주 권역 24시 동물병원 참고 (차량 약 45~60분)",
+          seltosFit: "트렁크 문을 열어두고 해 질 녘 노을을 감상하기 좋은 구도가 나와요."
+        },
+        {
+          id: "jj-1",
+          name: "제주 김녕·함덕 해안 도로 인근",
+          region: "제주",
+          area: "제주 제주시 구좌·조천 권역",
+          theme: "sea",
+          difficulty: "보통",
+          summary: "에메랄드빛 제주 바다와 드라이브 코스를 즐기기 좋아요. 차박 허용 구역·사설 캠핑장을 꼭 먼저 확인해 주세요.",
+          conditions: ["대형견", "뷰맛집", "계곡/바다", "셀토스딱맞음"],
+          facilities: "인근 공영 화장실 O / 개수대(유료 캠핑장 기준)",
+          petRule: "목줄 필수 · 국립·도립 보호구역 차박 및 취사 금지 구역 엄수",
+          vehicle: "SUV(셀토스 렌트/탁송 딱 맞음)",
+          vet24: "제주시 내 24시 동물병원 참고 (차량 약 25~35분)",
+          seltosFit: "렌터카(셀토스)로 제주 1인 차박할 때도 좁은 돌담길을 편하게 다닐 수 있어요."
+        }
+      ];
+
+      // 1인 + 셀토스 기준 추천 기본 타임라인 템플릿
+      function createDefaultDays() {
+        return [
+          {
+            id: "day-1",
+            title: "1일차",
+            items: [
+              { id: "t1", time: "13:00", category: "이동", place: "출발 및 휴게소 강아지 쉬타임", memo: "2시간마다 물 급여 및 스트레칭 산책하기" },
+              { id: "t2", time: "15:00", category: "이동", place: "도착 및 차박 자리 잡기", memo: "화장실 거리, 바람 방향, 바닥 수평 체크" },
+              { id: "t3", time: "15:30", category: "평탄화·세팅", place: "셀토스 2열 폴딩·평탄화 세팅", memo: "자충매트(단차 보완) → 틈새 쿠션 → 암막커튼 → 모기장 부착" },
+              { id: "t4", time: "16:30", category: "산책·놀이", place: "강아지 주변 탐색 산책", memo: "리드줄 착용, 배변봉투/발세정제 지참, 노을 스팟 미리 확인" },
+              { id: "t5", time: "18:30", category: "식사", place: "간단한 1인 저녁 & 강아지 급여", memo: "버너 사용 시 환기 필수! 음식물 쓰레기 밀봉 보관" },
+              { id: "t6", time: "20:30", category: "휴식", place: "차 안 영화 감상 & 휴식", memo: "일산화탄소 경보기 작동 확인 후 강아지랑 아늑한 밤 시간" }
+            ]
+          },
+          {
+            id: "day-2",
+            title: "2일차",
+            items: [
+              { id: "t7", time: "07:30", category: "산책·놀이", place: "아침 산책 및 배변 정리", memo: "일출 감상하며 가볍게 20~30분 산책" },
+              { id: "t8", time: "08:30", category: "식사", place: "간편 모닝커피 & 아침", memo: "보온병 온수로 따뜻하게 간단 식사" },
+              { id: "t9", time: "09:30", category: "철수", place: "짐 정리 및 흔적 남기지 않고 철수", memo: "쓰레기 100% 회수, 차 밑 강아지·소지품 최종 확인" }
+            ]
+          }
+        ];
+      }
+
+      // 기본 초기 상태 생성 함수
+      function createDefaultState() {
+        return {
+          activeTab: "spots",
+          seltosOpen: true,
+          ratings: {},          // { [spotId]: 1..5 }
+          spotNotes: {},        // { [spotId]: "한줄 메모" }
+          days: createDefaultDays(),
+          activeDayId: "day-1",
+          calendarMemos: {},    // { "YYYY-MM-DD": { spotId, courseTitle, memo, costMemo, costAmount } }
+          checklist: DEFAULT_CHECKLIST.map(item => ({ ...item })),
+          budget: {
+            fuel: 65000,
+            site: 35000,
+            myFood: 40000,
+            dog: 25000,
+            etc: 15000
+          },
+          expenses: [],         // [{ id, date, category, memo, amount }]
+          fuelCalc: {
+            dist: 320,
+            eff: 12.5,
+            price: 1650,
+            toll: 12000
+          }
+        };
+      }
+
+      /* ------------------------------------------------------------
+         2. 상태 불러오기 / 자동 저장 / 유틸 함수
+      ------------------------------------------------------------ */
+      let state = loadState();
+      let selectedRegion = "전체";
+      let selectedConds = new Set();
+      let editingTimelineId = null;
+
+      // 캘린더 보기 기준 년/월/선택 날짜
+      const today = new Date();
+      let calYear = today.getFullYear();
+      let calMonth = today.getMonth(); // 0~11
+      let selectedCalDate = formatDate(today);
+
+      // 모달 대상 코스 ID
+      let pendingSpotId = null;
+
+      // 미니 계산기 상태
+      let calcInput = "0";
+      let calcPrev = null;
+      let calcOp = null;
+      let calcResetNext = false;
+
+      function loadState() {
+        const base = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            budget: { ...base.budget, ...(parsed.budget || {}) },
+            fuelCalc: { ...base.fuelCalc, ...(parsed.fuelCalc || {}) },
+            ratings: parsed.ratings || {},
+            spotNotes: parsed.spotNotes || {},
+            calendarMemos: parsed.calendarMemos || {},
+            checklist: Array.isArray(parsed.checklist) ? parsed.checklist : base.checklist,
+            days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : base.days,
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          };
+        } catch (e) {
+          console.warn("저장 데이터 불러오기 오류:", e);
+          return base;
+        }
+      }
+
+      function saveState(quiet) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const pill = document.getElementById("saveStatus");
+          if (pill && !quiet) {
+            pill.innerHTML = '<span class="save-dot"></span><span>방금 저장됨</span>';
+            clearTimeout(window.__saveBadgeTimer);
+            window.__saveBadgeTimer = setTimeout(() => {
+              pill.innerHTML = '<span class="save-dot"></span><span>브라우저 자동 저장됨</span>';
+            }, 1800);
+          }
+        } catch (e) {
+          console.warn("저장 오류:", e);
+          showToast("저장공간이 부족하거나 저장이 차단되었습니다.");
+        }
+        updateSummary();
+      }
+
+      // HTML 특수문자 안전 처리 (XSS 방지)
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatWon(n) {
+        const num = Number(n) || 0;
+        return num.toLocaleString("ko-KR") + "원";
+      }
+
+      function formatDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function catClass(cat) {
+        const map = {
+          "이동": "cat-move",
+          "평탄화·세팅": "cat-setup",
+          "산책·놀이": "cat-walk",
+          "식사": "cat-meal",
+          "휴식": "cat-rest",
+          "철수": "cat-pack"
+        };
+        return map[cat] || "cat-move";
+      }
+
+      function catEmoji(cat) {
+        const map = {
+          "이동": "🚗",
+          "평탄화·세팅": "🛏️",
+          "산책·놀이": "🐾",
+          "식사": "🍳",
+          "휴식": "🎬",
+          "철수": "🧹"
+        };
+        return map[cat] || "📌";
+      }
+
+      function diffRank(diff) {
+        if (diff === "초보") return 1;
+        if (diff === "보통") return 2;
+        return 3;
+      }
+
+      /* ------------------------------------------------------------
+         3. 상단 현황 요약 & 탭 전환 & 셀토스 가이드
+      ------------------------------------------------------------ */
+      function updateSummary() {
+        const totalItems = state.days.reduce((sum, d) => sum + d.items.length, 0);
+        document.getElementById("sumTimeline").textContent = `${totalItems}개`;
+        document.getElementById("sumDays").textContent = `총 ${state.days.length}일차 계획`;
+
+        const checkTotal = state.checklist.length;
+        const checkDone = state.checklist.filter(c => c.done).length;
+        const pct = checkTotal ? Math.round((checkDone / checkTotal) * 100) : 0;
+        document.getElementById("sumChecklist").textContent = `${pct}%`;
+        document.getElementById("sumCheckCount").textContent = `${checkDone} / ${checkTotal} 챙김`;
+
+        const budgetTotal = BUDGET_CATEGORIES.reduce((sum, c) => sum + (Number(state.budget[c.key]) || 0), 0);
+        document.getElementById("sumBudget").textContent = formatWon(budgetTotal);
+        document.getElementById("sumExpenseCount").textContent = `지출 메모 ${state.expenses.length}건`;
+
+        const calCount = Object.keys(state.calendarMemos).filter(k => {
+          const m = state.calendarMemos[k];
+          return m && (m.courseTitle || m.memo || m.costMemo || Number(m.costAmount) > 0);
+        }).length;
+        const rateCount = Object.values(state.ratings).filter(v => Number(v) > 0).length;
+        document.getElementById("sumCalendar").textContent = `${calCount}일`;
+        document.getElementById("sumRatings").textContent = `별점 평가 ${rateCount}곳`;
+      }
+
+      function switchTab(tabKey) {
+        state.activeTab = tabKey;
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === tabKey);
+        });
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === `tab-${tabKey}`);
+        });
+        saveState(true);
+      }
+
+      function renderSeltosBanner() {
+        const body = document.getElementById("seltosBody");
+        const txt = document.getElementById("seltosToggleText");
+        body.classList.toggle("collapsed", !state.seltosOpen);
+        txt.textContent = state.seltosOpen ? "접기 ▲" : "펼치기 ▼";
+      }
+
+      /* ------------------------------------------------------------
+         4. 탭 1: 추천 코스 탐색 렌더링 & 이벤트
+      ------------------------------------------------------------ */
+      function renderSpotFilters() {
+        const regEl = document.getElementById("regionFilters");
+        regEl.innerHTML = REGIONS.map(r => `
+          <button type="button" class="chip ${selectedRegion === r ? "active" : ""}" data-region="${esc(r)}">${esc(r)}</button>
+        `).join("");
+
+        const condEl = document.getElementById("condFilters");
+        condEl.innerHTML = CONDITIONS.map(c => `
+          <button type="button" class="chip cond ${selectedConds.has(c.key) ? "active" : ""}" data-cond="${esc(c.key)}">${esc(c.label)}</button>
+        `).join("");
+      }
+
+      function getFilteredSpots() {
+        const q = document.getElementById("spotSearch").value.trim().toLowerCase();
+        const sort = document.getElementById("spotSort").value;
+
+        let list = SPOTS.filter(spot => {
+          if (selectedRegion !== "전체" && spot.region !== selectedRegion) return false;
+          for (const c of selectedConds) {
+            if (!spot.conditions.includes(c)) return false;
+          }
+          if (q) {
+            const hay = [
+              spot.name, spot.region, spot.area, spot.summary,
+              spot.petRule, spot.facilities, spot.vehicle, spot.vet24,
+              ...spot.conditions
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (sort === "rating") {
+          list = [...list].sort((a, b) => (state.ratings[b.id] || 0) - (state.ratings[a.id] || 0));
+        } else if (sort === "easy") {
+          list = [...list].sort((a, b) => diffRank(a.difficulty) - diffRank(b.difficulty));
+        }
+        return list;
+      }
+
+      function renderSpots() {
+        const list = getFilteredSpots();
+        const grid = document.getElementById("spotGrid");
+        document.getElementById("spotCountText").textContent = `${list.length}곳 표시 중`;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <p style="font-size:1.1rem; font-weight:800; margin-bottom:6px;">조건에 맞는 추천 코스가 없어요</p>
+              <p style="font-size:0.88rem; margin-bottom:12px;">지역이나 조건 필터를 조금 풀어서 다시 찾아보세요.</p>
+              <button type="button" class="btn btn-soft btn-sm" id="btnResetSpotFilters">필터 초기화</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("btnResetSpotFilters");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              selectedRegion = "전체";
+              selectedConds.clear();
+              document.getElementById("spotSearch").value = "";
+              renderSpotFilters();
+              renderSpots();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = list.map(spot => {
+          const rating = Number(state.ratings[spot.id]) || 0;
+          const note = state.spotNotes[spot.id] || "";
+          const diffCls = spot.difficulty === "초보" ? "diff-easy" : spot.difficulty === "보통" ? "diff-mid" : "diff-hard";
+          const themeCls = spot.theme === "sea" ? "theme-sea" : spot.theme === "valley" ? "theme-valley" : "theme-view";
+          const themeIcon = spot.theme === "sea" ? "🌊" : spot.theme === "valley" ? "🌲" : "🌅";
+
+          const starsHtml = [1, 2, 3, 4, 5].map(n => `
+            <button type="button" class="star-btn ${n <= rating ? "filled" : ""}" data-rate-spot="${esc(spot.id)}" data-rate-val="${n}" aria-label="${n}점 주기">★</button>
+          `).join("");
+
+          return `
+            <article class="spot-card">
+              <div class="spot-banner ${themeCls}">
+                <div class="spot-banner-top">
+                  <span class="banner-pill">${themeIcon} ${esc(spot.region)}</span>
+                  <span class="banner-pill ${diffCls}">차박 난이도: ${esc(spot.difficulty)}</span>
+                </div>
+                <h3 class="spot-name">${esc(spot.name)}</h3>
+                <div class="spot-area">${esc(spot.area)}</div>
+              </div>
+
+              <div class="spot-body">
+                <p class="spot-summary">${esc(spot.summary)}</p>
+
+                <div class="tag-list">
+                  ${spot.conditions.map(c => {
+                    const extraCls = c === "셀토스딱맞음" ? "accent" : c === "계곡/바다" ? "blue" : "";
+                    return `<span class="tag ${extraCls}">#${esc(c)}</span>`;
+                  }).join("")}
+                </div>
+
+                <div class="spot-info-list">
+                  <div class="info-row">
+                    <span class="info-k">화장실/개수대</span>
+                    <span class="info-v">${esc(spot.facilities)}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-k">반려견 규정</span>
+                    <span class="info-v">${esc(spot.petRule)}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-k">추천 차종</span>
+                    <span class="info-v"><strong>${esc(spot.vehicle)}</strong><br>${esc(spot.seltosFit)}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-k">24시 동물병원</span>
+                    <span class="info-v">${esc(spot.vet24)}</span>
+                  </div>
+                </div>
+
+                <!-- 별점 평점 & 나만의 한줄 메모 -->
+                <div class="rating-box">
+                  <div class="rating-top">
+                    <span>내 별점 평점 ${rating ? `(${rating}.0 / 5)` : "(클릭해서 평가)"}</span>
+                    <div class="stars">${starsHtml}</div>
+                  </div>
+                  <input type="text" class="spot-note-input" data-note-spot="${esc(spot.id)}" value="${esc(note)}" placeholder="이 코스에 대한 한줄 메모 (자동 저장)" />
+                </div>
+
+                <div class="spot-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-add-timeline="${esc(spot.id)}">+ 내 코스에 담기</button>
+                  <button type="button" class="btn btn-soft btn-sm" data-add-calendar="${esc(spot.id)}">📅 캘린더 담기</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------
+         5. 탭 2: 타임라인 일정표
+      ------------------------------------------------------------ */
+      function getActiveDay() {
+        let day = state.days.find(d => d.id === state.activeDayId);
+        if (!day) {
+          day = state.days[0];
+          state.activeDayId = day.id;
+        }
+        return day;
+      }
+
+      function renderTimeline() {
+        const dayTabs = document.getElementById("dayTabs");
+        dayTabs.innerHTML = state.days.map(d => `
+          <button type="button" class="day-chip ${d.id === state.activeDayId ? "active" : ""}" data-day-id="${esc(d.id)}">
+            ${esc(d.title)} (${d.items.length})
+          </button>
+        `).join("");
+
+        const day = getActiveDay();
+        const listEl = document.getElementById("timelineList");
+
+        if (!day || day.items.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <p style="font-weight:800; margin-bottom:4px;">${esc(day ? day.title : "")}에 아직 등록된 일정이 없어요.</p>
+              <p style="font-size:0.85rem;">왼쪽에서 직접 추가하거나, 추천 코스 탭에서 '내 코스에 담기'를 눌러보세요!</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = day.items.map((item, idx) => `
+          <div class="timeline-item">
+            <div class="tl-top">
+              <div class="tl-meta">
+                <span class="tl-time">${esc(item.time)}</span>
+                <span class="tl-cat ${catClass(item.category)}">${catEmoji(item.category)} ${esc(item.category)}</span>
+              </div>
+              <div class="tl-btns">
+                <button type="button" class="icon-btn" title="위로 이동" data-tl-move="up" data-tl-id="${esc(item.id)}" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="icon-btn" title="아래로 이동" data-tl-move="down" data-tl-id="${esc(item.id)}" ${idx === day.items.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="icon-btn" title="수정" data-tl-edit="${esc(item.id)}">✎</button>
+                <button type="button" class="icon-btn del" title="삭제" data-tl-del="${esc(item.id)}">✕</button>
+              </div>
+            </div>
+            <div class="tl-place">${esc(item.place)}</div>
+            ${item.memo ? `<div class="tl-memo">${esc(item.memo)}</div>` : ""}
+          </div>
+        `).join("");
+      }
+
+      function resetTimelineForm() {
+        editingTimelineId = null;
+        document.getElementById("tlFormTitle").textContent = "새 일정 추가";
+        document.getElementById("tlSubmitBtn").textContent = "일정 추가하기";
+        document.getElementById("tlCancelEditBtn").style.display = "none";
+        document.getElementById("tlPlace").value = "";
+        document.getElementById("tlMemo").value = "";
+      }
+
+      /* ------------------------------------------------------------
+         6. 탭 3: 여행 캘린더 & 날짜별 메모
+      ------------------------------------------------------------ */
+      function renderCalendarSpotOptions() {
+        const sel = document.getElementById("calSpotSelect");
+        sel.innerHTML = `<option value="">(선택 안 함)</option>` + SPOTS.map(s => `
+          <option value="${esc(s.id)}">[${esc(s.region)}] ${esc(s.name)}</option>
+        `).join("");
+      }
+
+      function renderCalendar() {
+        document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월`;
+        const grid = document.getElementById("calGrid");
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayStr = formatDate(new Date());
+
+        let html = "";
+        for (let i = 0; i < firstDay; i++) {
+          html += `<div class="cal-cell empty"></div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(calYear, calMonth, d);
+          const dateStr = formatDate(dt);
+          const dow = dt.getDay();
+          const entry = state.calendarMemos[dateStr];
+          const isToday = dateStr === todayStr;
+          const isSelected = dateStr === selectedCalDate;
+
+          const hasCourse = entry && (entry.spotId || entry.courseTitle);
+          const hasMemo = entry && entry.memo;
+          const hasCost = entry && (entry.costMemo || Number(entry.costAmount) > 0);
+          const previewText = entry ? (entry.courseTitle || entry.memo || entry.costMemo || "") : "";
+
+          html += `
+            <button type="button" class="cal-cell ${dow === 0 ? "sun" : dow === 6 ? "sat" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-date="${dateStr}">
+              <div class="cal-num">
+                <span>${d}</span>
+                ${isToday ? '<span class="cal-today-tag">오늘</span>' : ""}
+              </div>
+              <div class="cal-dots">
+                ${hasCourse ? '<i class="cal-dot course"></i>' : ""}
+                ${hasMemo ? '<i class="cal-dot memo"></i>' : ""}
+                ${hasCost ? '<i class="cal-dot cost"></i>' : ""}
+              </div>
+              ${previewText ? `<div class="cal-preview">${esc(previewText)}</div>` : ""}
+            </button>
+          `;
+        }
+
+        grid.innerHTML = html;
+        renderSelectedCalForm();
+        renderSavedMemoList();
+      }
+
+      function renderSelectedCalForm() {
+        document.getElementById("calSelectedDateLabel").textContent = `선택된 날짜: ${selectedCalDate}`;
+        const entry = state.calendarMemos[selectedCalDate] || {};
+        document.getElementById("calSpotSelect").value = entry.spotId || "";
+        document.getElementById("calCourseText").value = entry.courseTitle || "";
+        document.getElementById("calMemoText").value = entry.memo || "";
+        document.getElementById("calCostMemo").value = entry.costMemo || "";
+        document.getElementById("calCostAmount").value = entry.costAmount ? entry.costAmount : "";
+      }
+
+      function renderSavedMemoList() {
+        const container = document.getElementById("savedMemoList");
+        const keys = Object.keys(state.calendarMemos)
+          .filter(k => {
+            const m = state.calendarMemos[k];
+            return m && (m.courseTitle || m.memo || m.costMemo || Number(m.costAmount) > 0);
+          })
+          .sort();
+
+        if (keys.length === 0) {
+          container.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">아직 저장된 날짜 메모가 없어요. 달력에서 날짜를 눌러 첫 차박 계획을 기록해 보세요!</p>`;
+          return;
+        }
+
+        container.innerHTML = keys.map(dateStr => {
+          const m = state.calendarMemos[dateStr];
+          return `
+            <button type="button" class="saved-memo-item" data-jump-date="${esc(dateStr)}">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--accent-dark); margin-bottom:3px;">📅 ${esc(dateStr)}</div>
+              <div style="font-size:0.9rem; font-weight:800; color:var(--green-dark);">${esc(m.courseTitle || "차박 메모")}</div>
+              ${m.memo ? `<div style="font-size:0.79rem; color:var(--text-muted); margin-top:3px;">${esc(m.memo)}</div>` : ""}
+              ${(m.costMemo || Number(m.costAmount) > 0) ? `<div style="font-size:0.76rem; color:#7A5A12; margin-top:4px; font-weight:700;">💰 ${esc(m.costMemo || "지출")} ${Number(m.costAmount) > 0 ? formatWon(m.costAmount) : ""}</div>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------
+         7. 탭 4: 특화 준비물 체크리스트
+      ------------------------------------------------------------ */
+      function renderChecklist() {
+        const categories = ["차박/평탄화", "강아지 전용", "1인 식사/조리", "안전/개인"];
+        const total = state.checklist.length;
+        const done = state.checklist.filter(i => i.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById("overallProgressText").textContent = `${done} / ${total} (${pct}%)`;
+        document.getElementById("overallProgressBar").style.width = `${pct}%`;
+
+        const icons = {
+          "차박/평탄화": "🛏️",
+          "강아지 전용": "🐾",
+          "1인 식사/조리": "🍳",
+          "안전/개인": "🔦"
+        };
+
+        const grid = document.getElementById("checklistGrid");
+        grid.innerHTML = categories.map(cat => {
+          const items = state.checklist.filter(i => i.category === cat);
+          const cDone = items.filter(i => i.done).length;
+          const cPct = items.length ? Math.round((cDone / items.length) * 100) : 0;
+
+          return `
+            <div class="check-cat-card">
+              <div class="check-cat-head">
+                <div class="check-cat-title">${icons[cat]} [${esc(cat)}]</div>
+                <span class="check-cat-stat">${cDone}/${items.length}</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill" style="width:${cPct}%;"></div>
+              </div>
+              <div class="check-items">
+                ${items.length === 0 ? `<div style="font-size:0.82rem; color:var(--text-light); padding:6px 0;">항목이 없습니다. 위에서 추가해 보세요.</div>` : ""}
+                ${items.map(item => `
+                  <div class="check-item ${item.done ? "done" : ""}">
+                    <input type="checkbox" id="chk_${esc(item.id)}" data-chk-id="${esc(item.id)}" ${item.done ? "checked" : ""} />
+                    <label for="chk_${esc(item.id)}">${esc(item.text)}</label>
+                    <button type="button" class="icon-btn del" title="삭제" data-chk-del="${esc(item.id)}" style="width:24px; height:24px;">✕</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      /* ------------------------------------------------------------
+         8. 탭 5: 예산 계산기 · 유류비 추정기 · 미니 계산기 · 여행비 메모장
+      ------------------------------------------------------------ */
+      function renderBudgetInputs() {
+        const container = document.getElementById("budgetInputs");
+        container.innerHTML = BUDGET_CATEGORIES.map(cat => `
+          <div class="budget-row">
+            <label class="budget-name" for="bud_${cat.key}">${esc(cat.label)}</label>
+            <div style="position:relative;">
+              <input type="number" class="input" id="bud_${cat.key}" data-budget-key="${cat.key}" min="0" step="100" value="${Number(state.budget[cat.key]) || 0}" style="padding-right:34px; text-align:right; font-weight:700;" />
+              <span style="position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:0.82rem; color:var(--text-muted);">원</span>
+            </div>
+          </div>
+        `).join("");
+
+        // 지출 메모 카테고리 옵션 채우기
+        const expCat = document.getElementById("expCat");
+        expCat.innerHTML = BUDGET_CATEGORIES.map(c => `<option value="${c.key}">${esc(c.label)}</option>`).join("");
+        if (!document.getElementById("expDate").value) {
+          document.getElementById("expDate").value = formatDate(new Date());
+        }
+      }
+
+      function renderBudgetChart() {
+        const total = BUDGET_CATEGORIES.reduce((s, c) => s + (Number(state.budget[c.key]) || 0), 0);
+        const expSum = state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+        document.getElementById("budgetTotalText").textContent = formatWon(total);
+        document.getElementById("budgetMemoDiff").textContent = `상세 지출 메모 합계: ${formatWon(expSum)}`;
+
+        const chart = document.getElementById("budgetBarChart");
+        chart.innerHTML = BUDGET_CATEGORIES.map(cat => {
+          const val = Number(state.budget[cat.key]) || 0;
+          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+          return `
+            <div>
+              <div class="bar-item-top">
+                <span>${esc(cat.label)}</span>
+                <span style="color:${cat.color};">${formatWon(val)} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%; background:${cat.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function calcFuelEstimate() {
+        const dist = Number(document.getElementById("fuelDist").value) || 0;
+        const eff = Math.max(0.1, Number(document.getElementById("fuelEff").value) || 12.5);
+        const price = Number(document.getElementById("fuelPrice").value) || 0;
+        const toll = Number(document.getElementById("fuelToll").value) || 0;
+
+        state.fuelCalc = { dist, eff, price, toll };
+        const liters = dist / eff;
+        const fuelCost = Math.round(liters * price);
+        const total = fuelCost + toll;
+
+        document.getElementById("fuelResultBox").innerHTML = `
+          <div style="font-size:0.83rem; color:var(--green-dark);">
+            예상 필요 유류량: <strong>${liters.toFixed(1)} L</strong> · 순수 유류비: <strong>${formatWon(fuelCost)}</strong>
+          </div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--green-dark); margin-top:4px;">
+            총 예상(유류비 + 톨게이트): ${formatWon(total)}
+          </div>
+        `;
+        return total;
+      }
+
+      function renderExpenses() {
+        const wrap = document.getElementById("expenseTableWrap");
+        if (state.expenses.length === 0) {
+          wrap.innerHTML = `<div style="text-align:center; padding:18px; font-size:0.85rem; color:var(--text-muted); background:var(--bg); border-radius:10px;">아직 기록된 여행비 메모가 없어요. 위 입력창이나 캘린더에서 추가해 보세요!</div>`;
+          return;
+        }
+
+        const catName = key => (BUDGET_CATEGORIES.find(c => c.key === key) || { label: "기타" }).label;
+        const sum = state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+        wrap.innerHTML = `
+          <table class="expense-table">
+            <thead>
+              <tr>
+                <th>날짜</th>
+                <th>카테고리</th>
+                <th>메모</th>
+                <th style="text-align:right;">금액</th>
+                <th style="width:46px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.expenses.map(e => `
+                <tr>
+                  <td>${esc(e.date)}</td>
+                  <td><span class="tag">${esc(catName(e.category))}</span></td>
+                  <td>${esc(e.memo)}</td>
+                  <td class="num">${formatWon(e.amount)}</td>
+                  <td><button type="button" class="icon-btn del" data-exp-del="${esc(e.id)}" style="width:26px; height:26px;">✕</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" style="font-weight:800; text-align:right;">기록 합계</td>
+                <td class="num" style="color:var(--accent-dark);">${formatWon(sum)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        `;
+      }
+
+      /* 미니 계산기 로직 */
+      function opSymbol(op) {
+        return op === "*" ? "×" : op === "/" ? "÷" : op === "-" ? "−" : "+";
+      }
+
+      function updateCalcDisplay() {
+        document.getElementById("calcVal").textContent = calcInput;
+        document.getElementById("calcExpr").textContent =
+          calcPrev !== null && calcOp ? `${calcPrev} ${opSymbol(calcOp)}` : "\u00A0";
+      }
+
+      function computeCalc(a, b, op) {
+        if (op === "+") return a + b;
+        if (op === "-") return a - b;
+        if (op === "*") return a * b;
+        if (op === "/") return b === 0 ? 0 : a / b;
+        return b;
+      }
+
+      /* ------------------------------------------------------------
+         9. 모달 열기/닫기
+      ------------------------------------------------------------ */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function openAddToTimelineModal(spotId) {
+        const spot = SPOTS.find(s => s.id === spotId);
+        if (!spot) return;
+        pendingSpotId = spotId;
+        document.getElementById("modalSpotSummary").textContent = `선택 코스: [${spot.region}] ${spot.name}`;
+        document.getElementById("modalDaySelect").innerHTML = state.days.map(d => `
+          <option value="${esc(d.id)}" ${d.id === state.activeDayId ? "selected" : ""}>${esc(d.title)} (현재 ${d.items.length}개)</option>
+        `).join("");
+        openModal("addToTimelineModal");
+      }
+
+      function openAddToCalendarModal(spotId) {
+        const spot = SPOTS.find(s => s.id === spotId);
+        if (!spot) return;
+        pendingSpotId = spotId;
+        document.getElementById("modalCalSpotSummary").textContent = `선택 코스: [${spot.region}] ${spot.name}`;
+        document.getElementById("modalCalDate").value = selectedCalDate || formatDate(new Date());
+        document.getElementById("modalCalNote").value = "";
+        openModal("addToCalendarModal");
+      }
+
+      /* ------------------------------------------------------------
+         10. 이벤트 연결
+      ------------------------------------------------------------ */
+      function bindEvents() {
+        // 탭 전환
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // 셀토스 가이드 접기/펼치기
+        document.getElementById("seltosToggleBtn").addEventListener("click", () => {
+          state.seltosOpen = !state.seltosOpen;
+          renderSeltosBanner();
+          saveState(true);
+        });
+
+        // 데이터 백업 (JSON 다운로드)
+        document.getElementById("btnExport").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `daengchabak_backup_${formatDate(new Date())}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("데이터 백업 파일이 다운로드되었어요!");
+        });
+
+        // 데이터 불러오기
+        document.getElementById("btnImportTrigger").addEventListener("click", () => {
+          document.getElementById("importFileInput").click();
+        });
+        document.getElementById("importFileInput").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              const base = createDefaultState();
+              state = { ...base, ...parsed };
+              saveState();
+              renderAll();
+              showToast("백업 데이터를 성공적으로 불러왔어요!");
+            } catch (err) {
+              showToast("올바른 백업 JSON 파일이 아니에요.");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+
+        // 전체 초기화
+        document.getElementById("btnResetAll").addEventListener("click", () => {
+          if (!confirm("모든 일정, 캘린더 메모, 체크리스트, 별점, 예산 기록을 초기 상태로 되돌릴까요?")) return;
+          state = createDefaultState();
+          saveState();
+          renderAll();
+          showToast("초기화 완료! 기본 템플릿으로 되돌렸어요.");
+        });
+
+        // 추천 코스 검색/정렬
+        document.getElementById("spotSearch").addEventListener("input", renderSpots);
+        document.getElementById("spotSort").addEventListener("change", renderSpots);
+
+        // 지역 필터 클릭
+        document.getElementById("regionFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-region]");
+          if (!btn) return;
+          selectedRegion = btn.dataset.region;
+          renderSpotFilters();
+          renderSpots();
+        });
+
+        // 조건 필터 토글
+        document.getElementById("condFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cond]");
+          if (!btn) return;
+          const k = btn.dataset.cond;
+          if (selectedConds.has(k)) selectedConds.delete(k);
+          else selectedConds.add(k);
+          renderSpotFilters();
+          renderSpots();
+        });
+
+        // 코스 카드 내부 동작 (별점 / 메모 / 담기)
+        const spotGrid = document.getElementById("spotGrid");
+        spotGrid.addEventListener("click", (e) => {
+          const rateBtn = e.target.closest("[data-rate-spot]");
+          if (rateBtn) {
+            const spotId = rateBtn.dataset.rateSpot;
+            const val = Number(rateBtn.dataset.rateVal);
+            // 같은 별을 다시 누르면 별점 해제(0점)
+            state.ratings[spotId] = state.ratings[spotId] === val ? 0 : val;
+            saveState();
+            renderSpots();
+            showToast(state.ratings[spotId] ? `별점 ${val}점이 저장되었어요!` : "별점을 해제했어요.");
+            return;
+          }
+
+          const addTl = e.target.closest("[data-add-timeline]");
+          if (addTl) {
+            openAddToTimelineModal(addTl.dataset.addTimeline);
+            return;
+          }
+
+          const addCal = e.target.closest("[data-add-calendar]");
+          if (addCal) {
+            openAddToCalendarModal(addCal.dataset.addCalendar);
+          }
+        });
+
+        spotGrid.addEventListener("input", (e) => {
+          const input = e.target.closest("[data-note-spot]");
+          if (!input) return;
+          state.spotNotes[input.dataset.noteSpot] = input.value;
+          saveState(true);
+        });
+
+        // 모달 닫기
+        document.querySelectorAll("[data-close-modal]").forEach(btn => {
+          btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+        });
+        document.querySelectorAll(".modal-backdrop").forEach(bd => {
+          bd.addEventListener("click", (e) => {
+            if (e.target === bd) bd.classList.remove("open");
+          });
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+          }
+        });
+
+        // 모달 확인: 타임라인에 담기
+        document.getElementById("btnConfirmAddTimeline").addEventListener("click", () => {
+          const spot = SPOTS.find(s => s.id === pendingSpotId);
+          if (!spot) return;
+          const dayId = document.getElementById("modalDaySelect").value;
+          const time = document.getElementById("modalTimeInput").value || "14:30";
+          const category = document.getElementById("modalCatSelect").value;
+          const day = state.days.find(d => d.id === dayId);
+          if (!day) return;
+
+          day.items.push({
+            id: uid("t"),
+            time,
+            category,
+            place: spot.name,
+            memo: `[${spot.region}] ${spot.petRule} · ${spot.facilities}`
+          });
+          state.activeDayId = day.id;
+          saveState();
+          renderTimeline();
+          closeModal("addToTimelineModal");
+          showToast(`'${spot.name}' 코스를 ${day.title}에 담았어요!`);
+        });
+
+        // 모달 확인: 캘린더에 담기
+        document.getElementById("btnConfirmAddCalendar").addEventListener("click", () => {
+          const spot = SPOTS.find(s => s.id === pendingSpotId);
+          if (!spot) return;
+          const dateStr = document.getElementById("modalCalDate").value;
+          if (!dateStr) {
+            showToast("날짜를 선택해 주세요.");
+            return;
+          }
+          const extraNote = document.getElementById("modalCalNote").value.trim();
+          const prev = state.calendarMemos[dateStr] || {};
+          state.calendarMemos[dateStr] = {
+            ...prev,
+            spotId: spot.id,
+            courseTitle: spot.name,
+            memo: extraNote ? (prev.memo ? `${prev.memo}\n${extraNote}` : extraNote) : (prev.memo || spot.summary)
+          };
+          const [y, m] = dateStr.split("-").map(Number);
+          calYear = y;
+          calMonth = m - 1;
+          selectedCalDate = dateStr;
+          saveState();
+          renderCalendar();
+          closeModal("addToCalendarModal");
+          showToast(`${dateStr} 캘린더에 '${spot.name}'을 연결했어요!`);
+        });
+
+        // ---- 타임라인 이벤트 ----
+        document.getElementById("dayTabs").addEventListener("click", (e) => {
+          const chip = e.target.closest("[data-day-id]");
+          if (!chip) return;
+          state.activeDayId = chip.dataset.dayId;
+          resetTimelineForm();
+          saveState(true);
+          renderTimeline();
+        });
+
+        document.getElementById("btnAddDay").addEventListener("click", () => {
+          const nextNum = state.days.length + 1;
+          const newDay = { id: uid("day"), title: `${nextNum}일차`, items: [] };
+          state.days.push(newDay);
+          state.activeDayId = newDay.id;
+          resetTimelineForm();
+          saveState();
+          renderTimeline();
+          showToast(`${newDay.title}를 추가했어요!`);
+        });
+
+        document.getElementById("btnDeleteDay").addEventListener("click", () => {
+          if (state.days.length <= 1) {
+            showToast("최소 1개 일차는 남겨두어야 해요.");
+            return;
+          }
+          const day = getActiveDay();
+          if (!confirm(`'${day.title}'와 안의 일정을 모두 삭제할까요?`)) return;
+          state.days = state.days.filter(d => d.id !== day.id);
+          state.days.forEach((d, idx) => { d.title = `${idx + 1}일차`; });
+          state.activeDayId = state.days[0].id;
+          resetTimelineForm();
+          saveState();
+          renderTimeline();
+          showToast("일차를 삭제했어요.");
+        });
+
+        document.getElementById("btnLoadTemplate").addEventListener("click", () => {
+          if (!confirm("현재 타임라인을 1인 + 셀토스 추천 기본 템플릿(2일차)으로 바꿀까요?")) return;
+          state.days = createDefaultDays();
+          state.activeDayId = "day-1";
+          resetTimelineForm();
+          saveState();
+          renderTimeline();
+          showToast("기본 일정 템플릿을 불러왔어요!");
+        });
+
+        document.getElementById("timelineForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const day = getActiveDay();
+          const time = document.getElementById("tlTime").value || "15:00";
+          const category = document.getElementById("tlCategory").value;
+          const place = document.getElementById("tlPlace").value.trim();
+          const memo = document.getElementById("tlMemo").value.trim();
+          if (!place) return;
+
+          if (editingTimelineId) {
+            const target = day.items.find(i => i.id === editingTimelineId);
+            if (target) {
+              target.time = time;
+              target.category = category;
+              target.place = place;
+              target.memo = memo;
+            }
+            showToast("일정을 수정했어요!");
+          } else {
+            day.items.push({ id: uid("t"), time, category, place, memo });
+            showToast("새 일정을 추가했어요!");
+          }
+
+          resetTimelineForm();
+          saveState();
+          renderTimeline();
+        });
+
+        document.getElementById("tlCancelEditBtn").addEventListener("click", resetTimelineForm);
+
+        document.getElementById("timelineList").addEventListener("click", (e) => {
+          const day = getActiveDay();
+          const moveBtn = e.target.closest("[data-tl-move]");
+          if (moveBtn) {
+            const id = moveBtn.dataset.tlId;
+            const dir = moveBtn.dataset.tlMove;
+            const idx = day.items.findIndex(i => i.id === id);
+            if (idx < 0) return;
+            const swapIdx = dir === "up" ? idx - 1 : idx + 1;
+            if (swapIdx < 0 || swapIdx >= day.items.length) return;
+            [day.items[idx], day.items[swapIdx]] = [day.items[swapIdx], day.items[idx]];
+            saveState();
+            renderTimeline();
+            return;
+          }
+
+          const editBtn = e.target.closest("[data-tl-edit]");
+          if (editBtn) {
+            const item = day.items.find(i => i.id === editBtn.dataset.tlEdit);
+            if (!item) return;
+            editingTimelineId = item.id;
+            document.getElementById("tlFormTitle").textContent = "일정 수정 중";
+            document.getElementById("tlSubmitBtn").textContent = "수정 완료";
+            document.getElementById("tlCancelEditBtn").style.display = "inline-flex";
+            document.getElementById("tlTime").value = item.time;
+            document.getElementById("tlCategory").value = item.category;
+            document.getElementById("tlPlace").value = item.place;
+            document.getElementById("tlMemo").value = item.memo || "";
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-tl-del]");
+          if (delBtn) {
+            day.items = day.items.filter(i => i.id !== delBtn.dataset.tlDel);
+            if (editingTimelineId === delBtn.dataset.tlDel) resetTimelineForm();
+            saveState();
+            renderTimeline();
+            showToast("일정을 삭제했어요.");
+          }
+        });
+
+        // ---- 캘린더 이벤트 ----
+        document.getElementById("calPrevBtn").addEventListener("click", () => {
+          calMonth--;
+          if (calMonth < 0) { calMonth = 11; calYear--; }
+          renderCalendar();
+        });
+        document.getElementById("calNextBtn").addEventListener("click", () => {
+          calMonth++;
+          if (calMonth > 11) { calMonth = 0; calYear++; }
+          renderCalendar();
+        });
+        document.getElementById("calTodayBtn").addEventListener("click", () => {
+          const now = new Date();
+          calYear = now.getFullYear();
+          calMonth = now.getMonth();
+          selectedCalDate = formatDate(now);
+          renderCalendar();
+        });
+
+        document.getElementById("calGrid").addEventListener("click", (e) => {
+          const cell = e.target.closest("[data-cal-date]");
+          if (!cell) return;
+          selectedCalDate = cell.dataset.calDate;
+          renderCalendar();
+        });
+
+        document.getElementById("calSpotSelect").addEventListener("change", (e) => {
+          const spot = SPOTS.find(s => s.id === e.target.value);
+          if (spot && !document.getElementById("calCourseText").value.trim()) {
+            document.getElementById("calCourseText").value = spot.name;
+          }
+        });
+
+        document.getElementById("calendarMemoForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const spotId = document.getElementById("calSpotSelect").value;
+          const courseTitle = document.getElementById("calCourseText").value.trim();
+          const memo = document.getElementById("calMemoText").value.trim();
+          const costMemo = document.getElementById("calCostMemo").value.trim();
+          const costAmount = Number(document.getElementById("calCostAmount").value) || 0;
+
+          if (!spotId && !courseTitle && !memo && !costMemo && costAmount === 0) {
+            delete state.calendarMemos[selectedCalDate];
+          } else {
+            state.calendarMemos[selectedCalDate] = { spotId, courseTitle, memo, costMemo, costAmount };
+          }
+          saveState();
+          renderCalendar();
+          showToast(`${selectedCalDate} 캘린더 메모를 저장했어요!`);
+        });
+
+        document.getElementById("btnPushCalCostToExpense").addEventListener("click", () => {
+          const memo = document.getElementById("calCostMemo").value.trim() || document.getElementById("calCourseText").value.trim() || "캘린더 지출 메모";
+          const amount = Number(document.getElementById("calCostAmount").value) || 0;
+          if (amount <= 0) {
+            showToast("금액(원)을 0보다 크게 입력해 주세요.");
+            return;
+          }
+          state.expenses.unshift({
+            id: uid("exp"),
+            date: selectedCalDate,
+            category: "etc",
+            memo: `[캘린더] ${memo}`,
+            amount
+          });
+          saveState();
+          renderExpenses();
+          renderBudgetChart();
+          showToast("예산·계산기 탭의 여행비 메모장에도 추가했어요!");
+        });
+
+        document.getElementById("btnDeleteCalMemo").addEventListener("click", () => {
+          if (!state.calendarMemos[selectedCalDate]) return;
+          delete state.calendarMemos[selectedCalDate];
+          saveState();
+          renderCalendar();
+          showToast(`${selectedCalDate} 메모를 삭제했어요.`);
+        });
+
+        document.getElementById("savedMemoList").addEventListener("click", (e) => {
+          const item = e.target.closest("[data-jump-date]");
+          if (!item) return;
+          const dateStr = item.dataset.jumpDate;
+          const [y, m] = dateStr.split("-").map(Number);
+          calYear = y;
+          calMonth = m - 1;
+          selectedCalDate = dateStr;
+          renderCalendar();
+        });
+
+        // ---- 체크리스트 이벤트 ----
+        document.getElementById("checklistGrid").addEventListener("change", (e) => {
+          const chk = e.target.closest("[data-chk-id]");
+          if (!chk) return;
+          const item = state.checklist.find(i => i.id === chk.dataset.chkId);
+          if (item) item.done = chk.checked;
+          saveState();
+          renderChecklist();
+        });
+
+        document.getElementById("checklistGrid").addEventListener("click", (e) => {
+          const del = e.target.closest("[data-chk-del]");
+          if (!del) return;
+          state.checklist = state.checklist.filter(i => i.id !== del.dataset.chkDel);
+          saveState();
+          renderChecklist();
+          showToast("항목을 삭제했어요.");
+        });
+
+        document.getElementById("addCheckForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const category = document.getElementById("addCheckCat").value;
+          const text = document.getElementById("addCheckText").value.trim();
+          if (!text) return;
+          state.checklist.push({ id: uid("chk"), category, text, done: false });
+          document.getElementById("addCheckText").value = "";
+          saveState();
+          renderChecklist();
+          showToast("준비물 항목을 추가했어요!");
+        });
+
+        document.getElementById("btnUncheckAll").addEventListener("click", () => {
+          state.checklist.forEach(i => { i.done = false; });
+          saveState();
+          renderChecklist();
+          showToast("모든 체크를 해제했어요.");
+        });
+
+        document.getElementById("btnRestoreChecklist").addEventListener("click", () => {
+          if (!confirm("체크리스트를 기본 추천 목록(25개)으로 복원할까요?")) return;
+          state.checklist = DEFAULT_CHECKLIST.map(i => ({ ...i }));
+          saveState();
+          renderChecklist();
+          showToast("기본 준비물 목록을 복원했어요!");
+        });
+
+        // ---- 예산 / 유류비 / 여행비 메모 / 미니 계산기 이벤트 ----
+        document.getElementById("budgetInputs").addEventListener("input", (e) => {
+          const input = e.target.closest("[data-budget-key]");
+          if (!input) return;
+          state.budget[input.dataset.budgetKey] = Math.max(0, Number(input.value) || 0);
+          saveState(true);
+          renderBudgetChart();
+        });
+
+        ["fuelDist", "fuelEff", "fuelPrice", "fuelToll"].forEach(id => {
+          document.getElementById(id).addEventListener("input", () => {
+            calcFuelEstimate();
+            saveState(true);
+          });
+        });
+
+        document.getElementById("btnApplyFuelToBudget").addEventListener("click", () => {
+          const total = calcFuelEstimate();
+          state.budget.fuel = total;
+          document.getElementById("bud_fuel").value = total;
+          saveState();
+          renderBudgetChart();
+          showToast(`유류비/톨게이트비에 ${formatWon(total)} 반영했어요!`);
+        });
+
+        document.getElementById("expenseForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const date = document.getElementById("expDate").value || formatDate(new Date());
+          const category = document.getElementById("expCat").value;
+          const memo = document.getElementById("expMemo").value.trim();
+          const amount = Math.max(0, Number(document.getElementById("expAmount").value) || 0);
+          if (!memo) return;
+          state.expenses.unshift({ id: uid("exp"), date, category, memo, amount });
+          document.getElementById("expMemo").value = "";
+          document.getElementById("expAmount").value = "";
+          saveState();
+          renderExpenses();
+          renderBudgetChart();
+          showToast("여행비 메모를 추가했어요!");
+        });
+
+        document.getElementById("expenseTableWrap").addEventListener("click", (e) => {
+          const del = e.target.closest("[data-exp-del]");
+          if (!del) return;
+          state.expenses = state.expenses.filter(x => x.id !== del.dataset.expDel);
+          saveState();
+          renderExpenses();
+          renderBudgetChart();
+          showToast("지출 메모를 삭제했어요.");
+        });
+
+        document.getElementById("btnSyncExpensesToBudget").addEventListener("click", () => {
+          if (state.expenses.length === 0) {
+            showToast("먼저 아래 여행비 메모를 1건 이상 입력해 주세요.");
+            return;
+          }
+          const totals = { fuel: 0, site: 0, myFood: 0, dog: 0, etc: 0 };
+          state.expenses.forEach(e => {
+            if (totals[e.category] !== undefined) totals[e.category] += Number(e.amount) || 0;
+            else totals.etc += Number(e.amount) || 0;
+          });
+          BUDGET_CATEGORIES.forEach(c => {
+            state.budget[c.key] = totals[c.key];
+            const el = document.getElementById(`bud_${c.key}`);
+            if (el) el.value = totals[c.key];
+          });
+          saveState();
+          renderBudgetChart();
+          showToast("메모장 합계를 항목별 예산에 반영했어요!");
+        });
+
+        // 미니 사칙연산 계산기 클릭
+        document.getElementById("calcKeys").addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+
+          const num = btn.dataset.num;
+          const op = btn.dataset.op;
+          const action = btn.dataset.action;
+
+          if (num !== undefined) {
+            if (calcResetNext) {
+              calcInput = num === "." ? "0." : num;
+              calcResetNext = false;
+            } else if (num === ".") {
+              if (!calcInput.includes(".")) calcInput += ".";
+            } else {
+              calcInput = calcInput === "0" ? num : calcInput + num;
+            }
+          } else if (op) {
+            const cur = parseFloat(calcInput) || 0;
+            if (calcPrev !== null && calcOp && !calcResetNext) {
+              const res = computeCalc(calcPrev, cur, calcOp);
+              calcPrev = Math.round(res * 100) / 100;
+              calcInput = String(calcPrev);
+            } else {
+              calcPrev = cur;
+            }
+            calcOp = op;
+            calcResetNext = true;
+          } else if (action === "eq") {
+            if (calcPrev !== null && calcOp) {
+              const cur = parseFloat(calcInput) || 0;
+              const res = computeCalc(calcPrev, cur, calcOp);
+              calcInput = String(Math.round(res * 100) / 100);
+              calcPrev = null;
+              calcOp = null;
+              calcResetNext = true;
+            }
+          } else if (action === "clear") {
+            calcInput = "0";
+            calcPrev = null;
+            calcOp = null;
+            calcResetNext = false;
+          } else if (action === "back") {
+            if (calcResetNext) return;
+            calcInput = calcInput.length > 1 ? calcInput.slice(0, -1) : "0";
+          } else if (action === "send") {
+            const val = Math.max(0, Math.round(parseFloat(calcInput) || 0));
+            document.getElementById("expAmount").value = val;
+            document.getElementById("expMemo").focus();
+            showToast(`계산 결과 ${formatWon(val)}을 여행비 메모 금액 칸에 넣었어요!`);
+          }
+
+          updateCalcDisplay();
+        });
+      }
+
+      /* ------------------------------------------------------------
+         11. 초기 전체 렌더링 실행
+      ------------------------------------------------------------ */
+      function renderAll() {
+        renderSeltosBanner();
+        renderSpotFilters();
+        renderSpots();
+        renderTimeline();
+        renderCalendarSpotOptions();
+        renderCalendar();
+        renderChecklist();
+        renderBudgetInputs();
+
+        // 유류비 입력값 복원
+        document.getElementById("fuelDist").value = state.fuelCalc.dist;
+        document.getElementById("fuelEff").value = state.fuelCalc.eff;
+        document.getElementById("fuelPrice").value = state.fuelCalc.price;
+        document.getElementById("fuelToll").value = state.fuelCalc.toll;
+
+        calcFuelEstimate();
+        renderBudgetChart();
+        renderExpenses();
+        updateCalcDisplay();
+        updateSummary();
+        switchTab(state.activeTab || "spots");
+      }
+
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
